@@ -6,6 +6,10 @@ chapter: false
 pre: " <b> 1. </b> "
 ---
 
+This worklog covers the First Cloud AI Journey (FCAJ) internship period from **14 September 2026** to **14 December 2026**. I recorded my objectives, daily tasks, and weekly outcomes — starting from AWS fundamentals and hands-on labs to designing and building **TINA – an AI meeting assistant on AWS**.
+
+### Weekly entries
+
 **Week 1:** [Getting familiar with AWS and basic AWS services](1.1-week1/)
 
 **Week 2:** [FCAJ onboarding, AWS/Deep Learning/NLP refresh and AWS labs](1.2-week2/)

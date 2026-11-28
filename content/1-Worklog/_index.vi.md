@@ -6,6 +6,10 @@ chapter: false
 pre: " <b> 1. </b> "
 ---
 
+Nhật ký này ghi lại quá trình thực tập **First Cloud AI Journey (FCAJ)** từ ngày **14/09/2026** đến ngày **14/12/2026**, bao gồm mục tiêu, công việc hằng ngày và kết quả từng tuần — từ giai đoạn học nền tảng & thực hành lab AWS đến thiết kế và phát triển **TINA – trợ lý cuộc họp AI trên AWS**.
+
+### Nhật ký theo tuần
+
 **Tuần 1:** [Làm quen với AWS và các dịch vụ cơ bản trong AWS](1.1-week1/)
 
 **Tuần 2:** [Làm quen môi trường FCAJ, ôn kiến thức AWS/Deep Learning/NLP và thực hành lab](1.2-week2/)
