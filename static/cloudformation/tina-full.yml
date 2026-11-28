@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: Apache-2.0
-# Generated from TINA AWS templates (updated to 8a2b79e884bc0833f9075d4e795b20d347cef9c2)
+# Generated from TINA AWS templates (updated to ccfc3a5f5a824b49a77edeb4c6b2e1868cb812ef)
 AWSTemplateFormatVersion: '2010-09-09'
-Description: 'TINA workshop: network, ECS Fargate, data, web, agent, workspace and optional voice. Source 8a2b79e884bc0833f9075d4e795b20d347cef9c2'
+Description: 'TINA workshop: network, ECS Fargate, data, web, agent, workspace and optional voice. Source ccfc3a5f5a824b49a77edeb4c6b2e1868cb812ef'
 Metadata:
   AWSToolsMetrics:
     AWSAgentToolkit: aws-cloudformation@3
@@ -1256,9 +1256,14 @@ Resources:
           Version: '2012-10-17'
           Statement:
           - Effect: Allow
-            Action: bedrock:InvokeModel
+            Action:
+            - bedrock:InvokeModel
+            - bedrock:InvokeModelWithResponseStream
             Resource:
-              Fn::Sub: arn:${AWS::Partition}:bedrock:${AWS::Region}::foundation-model/amazon.nova-lite-v1:0
+            - Fn::Sub: arn:${AWS::Partition}:bedrock:${AWS::Region}::foundation-model/amazon.nova-lite-v1:0
+            - Fn::Sub: arn:${AWS::Partition}:bedrock:*::foundation-model/anthropic.claude-*
+            - Fn::Sub: arn:${AWS::Partition}:bedrock:${AWS::Region}:${AWS::AccountId}:inference-profile/us.anthropic.claude-*
+            - Fn::Sub: arn:${AWS::Partition}:bedrock:${AWS::Region}:${AWS::AccountId}:inference-profile/global.anthropic.claude-*
   RuntimeDraftTaskDefinition:
     Type: AWS::ECS::TaskDefinition
     Properties:
@@ -2468,9 +2473,14 @@ Resources:
           Version: '2012-10-17'
           Statement:
           - Effect: Allow
-            Action: bedrock:InvokeModel
+            Action:
+            - bedrock:InvokeModel
+            - bedrock:InvokeModelWithResponseStream
             Resource:
-              Fn::Sub: arn:${AWS::Partition}:bedrock:${AWS::Region}::foundation-model/amazon.nova-lite-v1:0
+            - Fn::Sub: arn:${AWS::Partition}:bedrock:${AWS::Region}::foundation-model/amazon.nova-lite-v1:0
+            - Fn::Sub: arn:${AWS::Partition}:bedrock:*::foundation-model/anthropic.claude-*
+            - Fn::Sub: arn:${AWS::Partition}:bedrock:${AWS::Region}:${AWS::AccountId}:inference-profile/us.anthropic.claude-*
+            - Fn::Sub: arn:${AWS::Partition}:bedrock:${AWS::Region}:${AWS::AccountId}:inference-profile/global.anthropic.claude-*
   WorkspaceNovaWorkspaceTaskDefinition:
     Type: AWS::ECS::TaskDefinition
     UpdateReplacePolicy: Retain

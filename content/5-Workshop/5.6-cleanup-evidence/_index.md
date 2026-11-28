@@ -53,4 +53,4 @@ If an error occurs, stop and read **CloudFormation → Events** to resolve the d
 
 ## 4. Evidence for evaluation
 
-Record the date, commit `8a2b79e884bc0833f9075d4e795b20d347cef9c2`, the status of each step, any errors encountered, and how they were resolved. Screenshots must be genuine captures placed at their corresponding steps; do not include secrets, real transcripts, or personal information in public documentation.
+Record the date, commit `ccfc3a5f5a824b49a77edeb4c6b2e1868cb812ef`, the status of each step, any errors encountered, and how they were resolved. Screenshots must be genuine captures placed at their corresponding steps; do not include secrets, real transcripts, or personal information in public documentation.

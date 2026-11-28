@@ -92,7 +92,7 @@ cat /tmp/tina-digests.env
 <details>
 <summary style="cursor:pointer;font-weight:600;color:#0073bb;text-decoration:underline;">▶ Tùy chọn nâng cao: tự build 12 image từ source bằng EC2 ARM64 (nếu không dùng GHCR)</summary>
 
-Nếu muốn tự build từ commit `8a2b79e884bc0833f9075d4e795b20d347cef9c2`, xem hướng dẫn tạo EC2 ARM64 và script inline `/root/tina-ecr-build.sh` tại [5.4.1 S3, ECR và build image ARM64](../5.4-data-compute/5.4.1-s3-ecr-images/) rồi chạy với cờ `--full`.
+Nếu muốn tự build từ commit `ccfc3a5f5a824b49a77edeb4c6b2e1868cb812ef`, xem hướng dẫn tạo EC2 ARM64 và script inline `/root/tina-ecr-build.sh` tại [5.4.1 S3, ECR và build image ARM64](../5.4-data-compute/5.4.1-s3-ecr-images/) rồi chạy với cờ `--full`.
 
 </details>
 

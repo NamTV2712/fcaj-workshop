@@ -53,4 +53,4 @@ Nếu có lỗi, dừng lại đọc **CloudFormation → Events** và xử lý 
 
 ## 4. Bằng chứng để đánh giá
 
-Ghi ngày, commit `8a2b79e884bc0833f9075d4e795b20d347cef9c2`, trạng thái từng bước, lỗi và cách khắc phục. Ảnh phải là ảnh thật, đặt tại từng bước của trang; không đưa secret, transcript thật hoặc thông tin cá nhân vào tài liệu công khai.
+Ghi ngày, commit `ccfc3a5f5a824b49a77edeb4c6b2e1868cb812ef`, trạng thái từng bước, lỗi và cách khắc phục. Ảnh phải là ảnh thật, đặt tại từng bước của trang; không đưa secret, transcript thật hoặc thông tin cá nhân vào tài liệu công khai.
