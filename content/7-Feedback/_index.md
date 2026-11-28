@@ -9,11 +9,11 @@ pre: " <b> 7. </b> "
 ### Program Information
 
 - **Company:** Amazon Web Services Viet Nam Company Limited
-- **Address:** 36th Floor, Bitexco Financial Tower, 2 Hai Trieu Street, Saigon Ward, Ho Chi Minh City
+- **Address:** 26th Floor, Bitexco Financial Tower, 2 Hai Trieu Street, Saigon Ward, Ho Chi Minh City
 - **Tax code:** 0314175120
 - **Internship position:** Workforce Bootcamp – First Cloud AI Journey (AI Engineer)
 - **Company representative:** Nguyen Gia Hung – Head of Solutions Architect (hunggia@amazon.com.vn)
-- **Program manager / mentor:** Lu Hoai Thien – Program Manager (thienlh@awsfcaj.com)
+- **Program manager / mentor:** Lu Hoan Thien – Program Manager (thienlh@awsfcaj.com)
 
 ### Overall Evaluation
 

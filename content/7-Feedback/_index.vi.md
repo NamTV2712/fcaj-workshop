@@ -9,11 +9,11 @@ pre: " <b> 7. </b> "
 ### Thông tin chương trình
 
 - **Tên công ty:** Công ty TNHH Amazon Web Services Việt Nam
-- **Địa chỉ:** Tầng 36 Tòa nhà Bitexco Financial Tower, Số 2 đường Hải Triều, phường Sài Gòn, TP. Hồ Chí Minh
+- **Địa chỉ:** Tầng 26 Tòa nhà Bitexco Financial Tower, Số 2 đường Hải Triều, phường Sài Gòn, TP. Hồ Chí Minh
 - **Mã số thuế:** 0314175120
 - **Vị trí thực tập:** Workforce Bootcamp – First Cloud AI Journey (AI Engineer)
 - **Đại diện ban lãnh đạo:** Nguyễn Gia Hưng – Trưởng bộ phận Kiến trúc sư giải pháp / Head of Solutions Architect (hunggia@amazon.com.vn)
-- **Quản lý chương trình / mentor:** Lữ Hoài Thiện – Program Manager (thienlh@awsfcaj.com)
+- **Quản lý chương trình / mentor:** Lữ Hoàn Thiện – Program Manager (thienlh@awsfcaj.com)
 
 ### Đánh giá chung
 
