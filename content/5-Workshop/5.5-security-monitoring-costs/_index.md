@@ -31,16 +31,18 @@ Check **Billing → Budgets** and **Cost Explorer**; billing data can lag behind
 
 ### Reference Cost Estimate (`us-east-1`, single pilot environment)
 
-The table below uses official AWS `us-east-1` on-demand pricing (730 h/month) for **a single pilot environment** (≈10 users, ≈5 meetings/week, ≈20 meeting-hours/month):
+The table below is modeled directly in the **[AWS Pricing Calculator](https://calculator.aws/#/estimate?id=03a17d64b5e286883b42df2e2b091fb30dedd557)** ([view public estimate](https://calculator.aws/#/estimate?id=03a17d64b5e286883b42df2e2b091fb30dedd557)) using official AWS `us-east-1` on-demand pricing for **a single pilot environment** (≈10 users, ≈5 meetings/week, ≈20 meeting-hours/month):
 
-| Service Category | Key Sizing | Est. Monthly Cost |
-| --- | --- | --- |
-| **ECS Fargate (ARM64)** | Web/Agent 24/7 (≈$28.80) + Bot/VieGem/VieNeu on-demand ≈20 h/month (≈$3.20) | ≈$32.00 |
-| **Networking** | 1 Internal ALB (≈$18.00) + 1 NAT Gateway (≈$33.30) + 1 Public IPv4 for NAT (≈$3.65) + CloudFront (≈$1.00) | ≈$55.95 |
-| **Data Stores** | RDS PostgreSQL `db.t4g.micro` + 20 GB gp3 (≈$14.00) + ElastiCache Valkey `cache.t4g.micro` (≈$9.34) + S3 (≈$0.33) | ≈$23.67 |
-| **AI & Messaging** | Amazon Bedrock `amazon.nova-lite-v1:0` (≈$0.54; budgeted with fallback ≈$3.00) + optional Amazon SES (≈$0.01) | ≈$3.01 |
-| **Security & Observability** | AWS WAF (≈$8.00) + Secrets Manager (≈$2.00) + KMS (≈$1.00) + CloudWatch (≈$3.50) + ECR (≈$1.00) | ≈$15.50 |
-| **Total (24/7 full stack)** | Full single pilot environment | **≈$130.13/month** |
+{{< workshop-screenshot file="27-pricing-calculator.png" description="AWS Pricing Calculator estimate summary for TINA in us-east-1 ($133.16/month, $1,597.92/12 months)." >}}
+
+| Service Category | Key Sizing | Monthly Cost (USD) |
+| --- | --- | ---: |
+| **ECS Fargate (ARM64)** | Web/Agent 24/7 ($28.84) + Bot/VieGem/VieNeu on-demand ≈20 h/month ($3.16) | 32.00 |
+| **Networking** | 1 ALB ($16.66) + 1 NAT Gateway ($33.30) + 3 Public IPv4 ($10.95) + CloudFront ($0.95) | 61.86 |
+| **Data Stores** | RDS PostgreSQL `db.t4g.micro` + 20 GB gp3 ($13.98) + ElastiCache Valkey `cache.t4g.micro` ($9.34) + S3 ($0.26) | 23.58 |
+| **AI & Messaging** | Amazon Bedrock `amazon.nova-lite-v1:0` ($0.54) + optional Amazon SES ($0.02) | 0.56 |
+| **Security & Observability** | AWS WAF ($8.06) + Secrets Manager ($2.05) + KMS ($1.03) + CloudWatch ($3.02) + ECR ($1.00) | 15.16 |
+| **Total (24/7 pilot stack)** | **Single pilot environment ($1,597.92 / 12 months)** | **133.16** |
 | **Hands-on lab session (2–3 h)** | Deploy, validate, and delete per Section 5.6 | **≈$1–2 / lab session** |
 
 > **Note:** If you deploy the combined `tina-full.yml` template (5.4A) and leave all optional services (Voice, Agent, MCP, Flows, and 4 VPC Interface Endpoints) running 24/7 without deleting them, monthly costs will be higher than the lean table above. Always run cleanup in [Section 5.6](../5.6-cleanup-evidence/) right after finishing the lab.

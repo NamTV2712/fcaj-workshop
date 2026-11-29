@@ -42,6 +42,7 @@ TINA đưa một bot vào cuộc họp thông qua trình duyệt headless (Playw
 
 **Tính năng chính:**
 - Bot cuộc họp cho **Google Meet**; transcript trực tiếp với chế độ xem tiếng Việt, tiếng Anh và song ngữ.
+- **[MeetTINA Chrome Extension](https://chromewebstore.google.com/detail/meettina/fcogeajjhhcadbnamadikkefdfmaaiil) (Chrome Web Store):** tự nhận diện phòng Google Meet, gọi bot 1 chạm và xem phụ đề song ngữ trực tiếp trên Sidepanel.
 - Ghi chú trực tiếp, tóm tắt cuối buổi và tìm kiếm transcript.
 - Agent "Ask TINA" hiểu ngữ cảnh cuộc họp, hỗ trợ wake word và trả lời bằng giọng nói.
 - Email follow-up sau cuộc họp kèm link tóm tắt và bản ghi âm gắn quyền theo người nhận.
@@ -52,7 +53,7 @@ TINA đưa một bot vào cuộc họp thông qua trình duyệt headless (Playw
 - **Theo dõi công việc tốt hơn:** Quyết định và đầu việc được lưu thành bản ghi có thể tìm kiếm và gửi tới mọi người tham dự.
 - **Làm chủ dữ liệu:** Toàn bộ dữ liệu cuộc họp, bản ghi âm và mô hình nằm trong tài khoản AWS của nhóm.
 - **Giá trị học tập:** Nhóm có kinh nghiệm thực tế với ECS/Fargate, networking, cơ sở dữ liệu managed, generative AI trên Bedrock và CI/CD — nền tảng tái sử dụng cho các sản phẩm AI sau này.
-- **Chi phí:** Khoảng **137 USD/tháng** (on-demand `us-east-1`, Fargate ARM64 & Valkey) khi toàn bộ kiến trúc chạy 24/7 (xem mục 6). Khi tắt dịch vụ ngoài giờ, chi phí nằm trong hạn mức AWS credits của nhóm cho giai đoạn thực tập và thí điểm, thấp hơn nhiều so với license SaaS tính theo đầu người cho 10 người dùng.
+- **Chi phí:** **133,16 USD/tháng** (≈1.598 USD/12 tháng, on-demand `us-east-1`, Fargate ARM64 & Valkey theo [AWS Pricing Calculator](https://calculator.aws/#/estimate?id=03a17d64b5e286883b42df2e2b091fb30dedd557)) khi chạy 1 môi trường thí điểm 24/7 (xem mục 6). Khi tắt dịch vụ ngoài giờ bằng `staging-power.sh`, chi phí nằm trong hạn mức AWS credits của nhóm cho giai đoạn thực tập và thí điểm, thấp hơn nhiều so với license SaaS tính theo đầu người cho 10 người dùng.
 
 ### 4. Kiến trúc & Triển khai kỹ thuật
 #### Kiến trúc giải pháp
@@ -145,7 +146,9 @@ TINA sử dụng kiến trúc container trên Amazon ECS (AWS Fargate) trong m�
 | Tuần 12 | **Cả nhóm** | Chạy toàn bộ hệ thống, quay video demo, hoàn thiện tài liệu và slide thuyết trình, nộp bài. |
 
 ### 6. Ước tính ngân sách
-Ước tính dùng giá on-demand tại `us-east-1` (US East – N. Virginia) theo AWS Pricing Calculator với tải thí điểm: ≈10 người dùng, ≈5 cuộc họp/tuần, mỗi cuộc khoảng 1 giờ (≈20 giờ họp/tháng). Các dịch vụ thường trực chạy 24/7; dịch vụ cuộc họp (Bot, STT, TTS) chỉ chạy khi có cuộc họp.
+Ước tính dùng giá on-demand tại `us-east-1` (US East – N. Virginia) bằng công cụ **[AWS Pricing Calculator](https://calculator.aws/#/estimate?id=03a17d64b5e286883b42df2e2b091fb30dedd557)** ([xem link dự toán công khai](https://calculator.aws/#/estimate?id=03a17d64b5e286883b42df2e2b091fb30dedd557)) với tải thí điểm: ≈10 người dùng, ≈5 cuộc họp/tuần, mỗi cuộc khoảng 1 giờ (≈20 giờ họp/tháng). Các dịch vụ thường trực chạy 24/7; dịch vụ cuộc họp (Bot, STT, TTS) chỉ chạy khi có cuộc họp.
+
+![AWS Pricing Calculator Estimate](/images/2-Proposal/aws-pricing-calculator.png)
 
 #### Bảng chi phí hạ tầng
 | Nhóm | Dịch vụ | Cấu hình / Mức sử dụng | Chi phí/tháng (USD) |
@@ -155,21 +158,21 @@ TINA sử dụng kiến trúc container trên Amazon ECS (AWS Fargate) trong m�
 | | Bot – Playwright | 1 vCPU, 2 GB, 20 giờ | 0,79 |
 | | STT – VieGem | 2 vCPU, 4 GB, 20 giờ | 1,58 |
 | | TTS – VieNeu | 1 vCPU, 2 GB, 20 giờ | 0,79 |
-| **Mạng** | Application Load Balancer | 1 ALB, LCU thấp | 18,00 |
+| **Mạng** | Application Load Balancer | 1 ALB, LCU thấp | 16,66 |
 | | NAT Gateway | 1 gateway, ≈10 GB xử lý | 33,30 |
 | | Địa chỉ IPv4 công khai | 3 địa chỉ | 10,95 |
-| | Amazon CloudFront | Chủ yếu trong free tier | 1,00 |
-| **Dữ liệu** | Amazon RDS PostgreSQL | `db.t4g.micro`, Single-AZ, 20 GB gp3 | 14,00 |
+| | Amazon CloudFront | 10 GB data out, 100K HTTPS req | 0,95 |
+| **Dữ liệu** | Amazon RDS PostgreSQL | `db.t4g.micro`, Single-AZ, 20 GB gp3 | 13,98 |
 | | Amazon ElastiCache (Valkey) | `cache.t4g.micro` | 9,34 |
-| | Amazon S3 | ≈10 GB bản ghi âm + request | 0,33 |
-| **AI & Gửi thư** | Amazon Bedrock | `amazon.nova-lite-v1:0` + model dự phòng (ghi chú, tóm tắt, dịch, hỏi đáp) | ≈3,00 |
-| | Amazon SES | ≈200 email | 0,01 |
-| **Bảo mật & Vận hành** | AWS WAF | 1 Web ACL, 3 rule | 8,00 |
-| | AWS Secrets Manager | 5 secret | 2,00 |
-| | AWS KMS | 1 customer managed key | 1,00 |
-| | Amazon CloudWatch | ≈5 GB log, cảnh báo | 3,50 |
-| | Amazon ECR | ≈10 GB image | 1,00 |
-| **Tổng cộng** | **Toàn bộ kiến trúc (24/7)** | **≈1.649 USD / 12 tháng** | **≈137,43** |
+| | Amazon S3 | 10 GB Standard + PUT/GET request | 0,26 |
+| **AI & Gửi thư** | Amazon Bedrock | `amazon.nova-lite-v1:0` (≈5M input / 1M output tokens) | 0,54 |
+| | Amazon SES | 200 email | 0,02 |
+| **Bảo mật & Vận hành** | AWS WAF | 1 Web ACL, 3 rule, 0,1M request | 8,06 |
+| | AWS Secrets Manager | 5 secret, 10K API call | 2,05 |
+| | AWS KMS | 1 customer managed key, 10K request | 1,03 |
+| | Amazon CloudWatch | 5 GB log, 5 standard alarm | 3,02 |
+| | Amazon ECR | 10 GB image | 1,00 |
+| **Tổng cộng** | **Toàn bộ kiến trúc thí điểm (24/7)** | **1.597,92 USD / 12 tháng** | **133,16** |
 
 **Tối ưu chi phí:** Tắt task Web/Agent, RDS và ElastiCache ngoài giờ làm việc (~10 giờ/ngày, các ngày trong tuần) và bỏ WAF ở môi trường phát triển giúp giảm chi phí demo/thí điểm xuống khoảng **70–80 USD/tháng**. Các lựa chọn khác: Fargate Spot cho task Bot/STT/TTS, VPC endpoint cho S3/ECR để giảm phí dữ liệu qua NAT, và lifecycle rule trên S3 để chuyển bản ghi âm cũ sang lớp lưu trữ rẻ hơn. AWS Budgets cảnh báo ở mức 50%, 80% và 100% hạn mức tháng.
 

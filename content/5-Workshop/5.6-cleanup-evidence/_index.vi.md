@@ -51,6 +51,20 @@ Nếu có lỗi, dừng lại đọc **CloudFormation → Events** và xử lý 
 
 {{< workshop-screenshot file="22-cleanup-lab.png" description="Trạng thái xóa tài nguyên của môi trường thực hành sau khi đã kiểm tra; che account ID." >}}
 
-## 4. Bằng chứng để đánh giá
+## 4. Xử lý sự cố & Bài học kinh nghiệm (Troubleshooting & Reflection)
+
+Trong quá trình triển khai và kiểm thử thực tế trên nhiều tài khoản AWS độc lập, nhóm đã gặp và xử lý các sự cố điển hình sau:
+
+| Sự cố thực tế đã gặp | Nguyên nhân | Cách khắc phục & Bài học rút ra |
+| --- | --- | --- |
+| **EC2 builder hết RAM (OOM) / SSM chuyển `Offline` khi build `tina-bot`** | Image Playwright/Chromium và model AI tiêu tốn nhiều RAM khi build trên máy `t4g.small`/`t4g.medium`. | Bổ sung 8 GiB swap cho EC2 builder; đồng thời dựng sẵn bộ **15 image `linux/arm64` trên GHCR (`workshop-arm64`)** để người học `crane copy` thẳng trên CloudShell trong 2–3 phút. |
+| **CloudShell mất biến môi trường sau khi tự ngắt kết nối** | Phiên CloudShell hết timeout làm mất `$AWS_REGION`, `$TINA_ACCOUNT`, hàm `stackout()`. | Lưu tập trung toàn bộ biến và hàm helper vào `env.sh` và tự động nạp trong `~/.bashrc` ngay từ Mục 5.2. |
+| **RDS báo `ServiceLimitExceeded` khi dựng thêm stack** | Tài khoản AWS Free Plan giới hạn số lượng RDS instance song song. | Kiểm tra trước hạn mức RDS / xóa stack cũ không dùng trước khi triển khai `tina-workshop-full`. |
+| **ECS `CannotPullContainerError` hoặc lỗi `exec format error`** | Image đẩy lên ECR bị build cho `amd64` thay vì `linux/arm64`, hoặc thiếu quyền ECR trên Execution Role. | Ép `--platform linux/arm64` khi `crane copy`/build và đối chiếu digest SHA-256 trước khi truyền vào CloudFormation. |
+| **Chrome Extension gặp lỗi CORS / 404 khi gọi API qua CloudFront** | CloudFront chưa chuyển tiếp origin của `chrome-extension://...` và chưa mở danh sách origin hợp lệ ở Gateway. | Bổ sung CloudFront Function rewrite route cho Extension và cấu hình `TINA_GATEWAY_EXTENSION_ORIGINS` trên ECS. |
+
+**Bài học & định hướng mở rộng:** Tách hạ tầng bằng CloudFormation giúp tái lập nhanh và dọn dẹp sạch; kết hợp script tắt/bật ngoài giờ (`staging-power.sh`) giúp giảm 70–85% chi phí compute. Ở giai đoạn tiếp theo, hệ thống có thể nâng cấp Multi-AZ cho RDS/ElastiCache, tích hợp Auto-Scaling ECS và mở rộng thêm adapter cho Zoom/Microsoft Teams.
+
+## 5. Bằng chứng để đánh giá
 
 Ghi ngày, commit `ccfc3a5f5a824b49a77edeb4c6b2e1868cb812ef`, trạng thái từng bước, lỗi và cách khắc phục. Ảnh phải là ảnh thật, đặt tại từng bước của trang; không đưa secret, transcript thật hoặc thông tin cá nhân vào tài liệu công khai.

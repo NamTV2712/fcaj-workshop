@@ -31,6 +31,13 @@ Xem [triển khai một CloudFormation](5.4-full-cloudformation/) để dùng te
 
 Thời gian thực hiện khoảng **15–20 phút** nếu chọn lộ trình triển khai nhanh [5.4A](5.4-full-cloudformation/) (copy sẵn image từ GHCR), hoặc **30–45 phút** cho lộ trình nhiều stack (tùy thời gian chờ RDS, ElastiCache và CloudFront khởi tạo). Các tài nguyên AWS và lưu lượng truyền dữ liệu có thể phát sinh chi phí ngay khi được tạo; hãy dọn dẹp đầy đủ theo [Mục 5.6](5.6-cleanup-evidence/) sau khi hoàn tất.
 
+## Minh chứng sản phẩm chạy thực tế (Live Demo & Video)
+
+- **Live Demo (Production / Staging):** [https://meettina.site](https://meettina.site) *(để tiết kiệm 70–85% chi phí AWS ngoài giờ thực hành, môi trường được đặt ở chế độ `sleep` bằng `deploy/aws/staging-power.sh` và có thể bật lại toàn bộ trong 3–5 phút bằng `wake`. Vui lòng xem Video Demo bên dưới hoặc liên hệ nhóm qua email `lethanhquang094@gmail.com` để mở trải nghiệm trực tiếp).*
+- **Mã nguồn (GitHub Repository):** [https://github.com/poor-frog/TINA](https://github.com/poor-frog/TINA) *(toàn bộ mã nguồn ứng dụng, Chrome Extension và các template CloudFormation trong `deploy/aws/`).*
+- **Chrome Extension (Chrome Web Store):** [MeetTINA Extension](https://chromewebstore.google.com/detail/meettina/fcogeajjhhcadbnamadikkefdfmaaiil) *(cài đặt trực tiếp để gọi bot 1 chạm và xem phụ đề song ngữ ngay cạnh Google Meet).*
+- **Video Demo (~5 phút):** *Đang cập nhật link YouTube / Google Drive (minh họa đăng nhập Google, MeetTINA Chrome Extension, Bot tham gia Google Meet, phiên âm song ngữ VieGem, Ask TINA trên Bedrock, VieNeu TTS và email recap Amazon SES).*
+
 ## Ảnh hướng dẫn
 
 Mỗi bước trong workshop đều đính kèm **ảnh chụp màn hình thực tế** trên AWS Console và giao diện ứng dụng TINA ngay dưới thao tác tương ứng để bạn dễ đối chiếu kết quả. Các thông tin nhạy cảm (Account ID, email, secret) trong ảnh minh họa đã được che mờ.

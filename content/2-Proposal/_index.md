@@ -42,6 +42,7 @@ TINA sends a bot into the meeting through a headless browser (Playwright). The b
 
 **Key features:**
 - Meeting bot for **Google Meet**; live transcript with Vietnamese, English and bilingual views.
+- **[MeetTINA Chrome Extension](https://chromewebstore.google.com/detail/meettina/fcogeajjhhcadbnamadikkefdfmaaiil) (Chrome Web Store):** automatically detects active Google Meet tabs, dispatches the bot in one click, and shows live bilingual captions in the Sidepanel.
 - Live notes, end-of-meeting summary and transcript search.
 - "Ask TINA" agent with meeting context, plus wake-word and spoken replies.
 - Post-meeting follow-up email with recipient-bound summary and recording links.
@@ -52,7 +53,7 @@ TINA sends a bot into the meeting through a headless browser (Playwright). The b
 - **Better follow-through:** Decisions and action items are captured in a searchable record and sent to every attendee.
 - **Data ownership:** All meeting data, recordings and models stay inside the team's own AWS account.
 - **Learning value:** Gives the team hands-on experience with ECS/Fargate, networking, managed databases, generative AI on Bedrock and CI/CD — a reusable foundation for future AI products.
-- **Cost:** About **$137/month** on-demand in `us-east-1` (Fargate ARM64 & Valkey) with the full architecture running 24/7 (see section 6). With off-hours scale-down it fits within the team's AWS credits for the internship and pilot period, much lower than per-seat SaaS licenses for 10 users.
+- **Cost:** **$133.16/month** ($1,597.92/12 months, on-demand in `us-east-1`, Fargate ARM64 & Valkey via [AWS Pricing Calculator](https://calculator.aws/#/estimate?id=03a17d64b5e286883b42df2e2b091fb30dedd557)) for a single pilot environment running 24/7 (see section 6). With off-hours scale-down via `staging-power.sh`, it fits within the team's AWS credits for the internship and pilot period, much lower than per-seat SaaS licenses for 10 users.
 
 ### 4. Technical Architecture & Implementation
 #### Solution Architecture
@@ -145,7 +146,9 @@ TINA uses a containerized architecture on Amazon ECS (AWS Fargate) inside a VPC 
 | Week 12 | **All Members** | Full system run, record the demo video, complete documentation and presentation, and submit. |
 
 ### 6. Budget Estimation
-Estimates use on-demand prices in `us-east-1` (US East – N. Virginia) via the AWS Pricing Calculator for the pilot workload: ≈10 users, ≈5 meetings/week of about 1 hour (≈20 meeting-hours/month). Always-on services run 24/7; meeting services (Bot, STT, TTS) run only while a meeting is active.
+Estimates use on-demand prices in `us-east-1` (US East – N. Virginia) via the **[AWS Pricing Calculator](https://calculator.aws/#/estimate?id=03a17d64b5e286883b42df2e2b091fb30dedd557)** ([view public estimate](https://calculator.aws/#/estimate?id=03a17d64b5e286883b42df2e2b091fb30dedd557)) for the pilot workload: ≈10 users, ≈5 meetings/week of about 1 hour (≈20 meeting-hours/month). Always-on services run 24/7; meeting services (Bot, STT, TTS) run only while a meeting is active.
+
+![AWS Pricing Calculator Estimate](/images/2-Proposal/aws-pricing-calculator.png)
 
 #### Infrastructure Cost Table
 | Category | Service | Sizing / Usage | Monthly Cost (USD) |
@@ -155,21 +158,21 @@ Estimates use on-demand prices in `us-east-1` (US East – N. Virginia) via the 
 | | Bot – Playwright | 1 vCPU, 2 GB, 20 h | 0.79 |
 | | STT – VieGem | 2 vCPU, 4 GB, 20 h | 1.58 |
 | | TTS – VieNeu | 1 vCPU, 2 GB, 20 h | 0.79 |
-| **Networking** | Application Load Balancer | 1 ALB, low LCU | 18.00 |
+| **Networking** | Application Load Balancer | 1 ALB, low LCU | 16.66 |
 | | NAT Gateway | 1 gateway, ≈10 GB processed | 33.30 |
 | | Public IPv4 addresses | 3 addresses | 10.95 |
-| | Amazon CloudFront | Mostly within free tier | 1.00 |
-| **Data** | Amazon RDS PostgreSQL | `db.t4g.micro`, Single-AZ, 20 GB gp3 | 14.00 |
+| | Amazon CloudFront | 10 GB data out, 100K HTTPS req | 0.95 |
+| **Data** | Amazon RDS PostgreSQL | `db.t4g.micro`, Single-AZ, 20 GB gp3 | 13.98 |
 | | Amazon ElastiCache (Valkey) | `cache.t4g.micro` | 9.34 |
-| | Amazon S3 | ≈10 GB recordings + requests | 0.33 |
-| **AI & Messaging** | Amazon Bedrock | `amazon.nova-lite-v1:0` + fallback (notes, summaries, translation, Q&A) | ≈3.00 |
-| | Amazon SES | ≈200 emails | 0.01 |
-| **Security & Operations** | AWS WAF | 1 Web ACL, 3 rules | 8.00 |
-| | AWS Secrets Manager | 5 secrets | 2.00 |
-| | AWS KMS | 1 customer managed key | 1.00 |
-| | Amazon CloudWatch | ≈5 GB logs, alarms | 3.50 |
-| | Amazon ECR | ≈10 GB images | 1.00 |
-| **Total** | **Full architecture (24/7)** | **≈$1,649 / 12 months** | **≈$137.43** |
+| | Amazon S3 | 10 GB Standard + PUT/GET requests | 0.26 |
+| **AI & Messaging** | Amazon Bedrock | `amazon.nova-lite-v1:0` (≈5M input / 1M output tokens) | 0.54 |
+| | Amazon SES | 200 emails | 0.02 |
+| **Security & Operations** | AWS WAF | 1 Web ACL, 3 rules, 0.1M requests | 8.06 |
+| | AWS Secrets Manager | 5 secrets, 10K API calls | 2.05 |
+| | AWS KMS | 1 customer managed key, 10K requests | 1.03 |
+| | Amazon CloudWatch | 5 GB logs, 5 standard alarms | 3.02 |
+| | Amazon ECR | 10 GB images | 1.00 |
+| **Total** | **Full pilot architecture (24/7)** | **$1,597.92 / 12 months** | **$133.16** |
 
 **Cost optimization:** Stopping the Web/Agent tasks, RDS and ElastiCache outside working hours (~10 h/day, weekdays) and removing WAF in the development environment brings the demo/pilot cost to about **$70–80/month**. Further options: Fargate Spot for the Bot/STT/TTS tasks, VPC endpoints for S3/ECR to reduce NAT data charges, and S3 lifecycle rules that move old recordings to cheaper storage classes. AWS Budgets alerts at 50%, 80% and 100% of the monthly limit.
 

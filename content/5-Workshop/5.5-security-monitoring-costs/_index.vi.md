@@ -31,16 +31,18 @@ Xem **Billing → Budgets** và **Cost Explorer**; chi phí có thể cập nh�
 
 ### Ước tính chi phí tham khảo (`us-east-1`, 1 môi trường thí điểm)
 
-Bảng dưới tính theo đơn giá on-demand chính thức của AWS tại `us-east-1` (730 giờ/tháng) cho **1 môi trường thí điểm** (≈10 người dùng, ≈5 cuộc họp/tuần, ≈20 giờ họp/tháng):
+Bảng dưới được dự toán trực tiếp bằng công cụ **[AWS Pricing Calculator](https://calculator.aws/#/estimate?id=03a17d64b5e286883b42df2e2b091fb30dedd557)** ([xem link dự toán công khai](https://calculator.aws/#/estimate?id=03a17d64b5e286883b42df2e2b091fb30dedd557)) theo đơn giá on-demand chính thức của AWS tại `us-east-1` cho **1 môi trường thí điểm** (≈10 người dùng, ≈5 cuộc họp/tuần, ≈20 giờ họp/tháng):
 
-| Nhóm dịch vụ | Cấu hình chính | Chi phí ước tính/tháng |
-| --- | --- | --- |
-| **ECS Fargate (ARM64)** | Web/Agent chạy 24/7 (≈28,8 USD) + Bot/VieGem/VieNeu chạy theo cuộc họp ≈20 giờ/tháng (≈3,2 USD) | ≈32,00 USD |
-| **Mạng** | 1 Internal ALB (≈18,00 USD) + 1 NAT Gateway (≈33,30 USD) + 1 Public IPv4 cho NAT (≈3,65 USD) + CloudFront (≈1,00 USD) | ≈55,95 USD |
-| **Dữ liệu** | RDS PostgreSQL `db.t4g.micro` + 20 GB gp3 (≈14,00 USD) + ElastiCache Valkey `cache.t4g.micro` (≈9,34 USD) + S3 (≈0,33 USD) | ≈23,67 USD |
-| **AI & Gửi thư** | Amazon Bedrock `amazon.nova-lite-v1:0` (≈0,54 USD; dự trù kèm model dự phòng ≈3,00 USD) + Amazon SES tùy chọn (≈0,01 USD) | ≈3,01 USD |
-| **Bảo mật & Giám sát** | AWS WAF (≈8,00 USD) + Secrets Manager (≈2,00 USD) + KMS (≈1,00 USD) + CloudWatch (≈3,50 USD) + ECR (≈1,00 USD) | ≈15,50 USD |
-| **Tổng cộng (chạy 24/7)** | Toàn bộ 1 môi trường thí điểm | **≈130,13 USD/tháng** |
+{{< workshop-screenshot file="27-pricing-calculator.png" description="Bảng tổng kết dự toán chi phí TINA trên AWS Pricing Calculator tại us-east-1 ($133,16/tháng, $1.597,92/12 tháng)." >}}
+
+| Nhóm dịch vụ | Cấu hình chính | Chi phí/tháng (USD) |
+| --- | --- | ---: |
+| **ECS Fargate (ARM64)** | Web/Agent chạy 24/7 ($28,84) + Bot/VieGem/VieNeu chạy theo cuộc họp ≈20 giờ/tháng ($3,16) | 32,00 |
+| **Mạng** | 1 ALB ($16,66) + 1 NAT Gateway ($33,30) + 3 Public IPv4 ($10,95) + CloudFront ($0,95) | 61,86 |
+| **Dữ liệu** | RDS PostgreSQL `db.t4g.micro` + 20 GB gp3 ($13,98) + ElastiCache Valkey `cache.t4g.micro` ($9,34) + S3 ($0,26) | 23,58 |
+| **AI & Gửi thư** | Amazon Bedrock `amazon.nova-lite-v1:0` ($0,54) + Amazon SES tùy chọn ($0,02) | 0,56 |
+| **Bảo mật & Giám sát** | AWS WAF ($8,06) + Secrets Manager ($2,05) + KMS ($1,03) + CloudWatch ($3,02) + ECR ($1,00) | 15,16 |
+| **Tổng cộng (chạy 24/7)** | **1 môi trường thí điểm (1.597,92 USD / 12 tháng)** | **133,16** |
 | **Chi phí làm lab (2–3 giờ)** | Triển khai thực hành xong xóa ngay theo Mục 5.6 | **≈1–2 USD / buổi lab** |
 
 > **Lưu ý:** Nếu bạn triển khai template gộp `tina-full.yml` (5.4A) và giữ nguyên toàn bộ service mở rộng (Voice, Agent, MCP, Flows, 4 VPC Interface Endpoints) chạy 24/7 không xóa, chi phí sẽ cao hơn bảng tối giản trên. Hãy luôn chạy bước dọn dẹp ở [Mục 5.6](../5.6-cleanup-evidence/) ngay sau khi hoàn tất thực hành.

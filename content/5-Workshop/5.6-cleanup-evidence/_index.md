@@ -51,6 +51,20 @@ If an error occurs, stop and read **CloudFormation → Events** to resolve the d
 
 {{< workshop-screenshot file="22-cleanup-lab.png" description="Resource cleanup status of the lab environment after verification; redact the account ID." >}}
 
-## 4. Evidence for evaluation
+## 4. Troubleshooting & Lessons Learned
+
+During real deployments and validation across independent AWS accounts, the team encountered and resolved several practical issues:
+
+| Issue Encountered | Root Cause | Resolution & Key Takeaway |
+| --- | --- | --- |
+| **EC2 builder ran out of memory (OOM) / SSM went `Offline` while building `tina-bot`** | Building Playwright/Chromium and AI layers exceeded memory on `t4g.small`/`t4g.medium`. | Added an 8 GiB swap file to the EC2 builder and published **15 prebuilt `linux/arm64` images on GHCR (`workshop-arm64`)** so learners can `crane copy` directly in CloudShell in 2–3 minutes. |
+| **CloudShell lost environment variables after idle reconnect** | CloudShell session timeouts cleared `$AWS_REGION`, `$TINA_ACCOUNT`, and `stackout()`. | Persisted all variables and helper functions into `env.sh` sourced from `~/.bashrc` starting in Section 5.2. |
+| **RDS failed with `ServiceLimitExceeded`** | AWS Free Plan accounts cap concurrent RDS instances. | Check RDS quotas and clean up unused stacks before deploying `tina-workshop-full`. |
+| **ECS `CannotPullContainerError` or `exec format error`** | Image pushed to ECR was `amd64` instead of `linux/arm64`, or Execution Role lacked ECR pull permissions. | Enforced `--platform linux/arm64` on `crane copy`/build and pinned exact SHA-256 digests in CloudFormation. |
+| **Chrome Extension hit CORS / 404 errors through CloudFront** | CloudFront did not rewrite extension API paths and Gateway rejected the `chrome-extension://` origin. | Added a CloudFront Function path rewrite for the extension and configured `TINA_GATEWAY_EXTENSION_ORIGINS` on ECS. |
+
+**Key takeaways & next steps:** Defining everything in CloudFormation makes deployments reproducible and clean-up reliable, while off-hours `staging-power.sh` sleep/wake cuts compute spend by 70–85%. Future iterations can add Multi-AZ RDS/ElastiCache, ECS Auto Scaling, and Zoom/Microsoft Teams capture adapters.
+
+## 5. Evidence for evaluation
 
 Record the date, commit `ccfc3a5f5a824b49a77edeb4c6b2e1868cb812ef`, the status of each step, any errors encountered, and how they were resolved. Screenshots must be genuine captures placed at their corresponding steps; do not include secrets, real transcripts, or personal information in public documentation.
