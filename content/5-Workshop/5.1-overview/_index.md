@@ -43,7 +43,7 @@ The next screenshot shows the service status inside your cluster:
 | **Amazon ElastiCache Valkey (`cache.t4g.micro`)** | Real-time transcript streaming & WebSocket pub/sub | Sub-millisecond latency for live captions; Valkey is ~20% cheaper than Redis OSS for equivalent sizing. |
 | **Amazon S3 + VPC Gateway Endpoint** | Stores recordings, VieNeu TTS cache (`voice-replies/`), and artifacts | High durability at low cost (`$0.023/GB`), paired with Lifecycle policies and a free S3 Gateway Endpoint (no NAT traffic fees). |
 | **Amazon Bedrock (`amazon.nova-lite-v1:0` / Claude)** | Live notes, summaries, bilingual translation, and Ask TINA | Pay-per-token serverless GenAI without 24/7 GPU servers, authenticated via IAM Task Roles with no static API keys. |
-| **Amazon SES (optional extension)** | Post-meeting recap emails (DKIM/SPF/DMARC) | Ultra-low cost (~$0.01 per 200 emails) with built-in CloudWatch bounce/complaint reputation alarms. |
+| **Amazon SES + Route 53 (optional extension)** | Post-meeting recap emails & custom domain DNS (`meettina.site`, DKIM/SPF/DMARC, ACM) | Ultra-low cost (SES ≈$0.02 per 200 emails, Route 53 $0.50/Hosted Zone) with built-in CloudWatch bounce/complaint reputation alarms. |
 | **IAM, Secrets Manager, KMS, CloudWatch** | Identity, encryption, logging, metrics, and alerting | Eliminates hardcoded secrets from code/Git and centralizes observability and alarms. |
 
 **Alignment with the AWS Well-Architected Framework:**

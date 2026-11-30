@@ -79,6 +79,7 @@ TINA sử dụng kiến trúc container trên Amazon ECS (AWS Fargate) trong m�
 
 #### Dịch vụ AWS sử dụng
 - **Amazon CloudFront + AWS WAF:** Điểm truy cập toàn cầu, TLS, cache tài nguyên tĩnh và chống các tấn công web phổ biến.
+- **Amazon Route 53:** Quản lý DNS tên miền riêng (`meettina.site`), xác thực chứng chỉ SSL (ACM) và cấu hình bản ghi DKIM/SPF/DMARC cho Amazon SES.
 - **Amazon VPC, Internet Gateway, NAT Gateway:** Cô lập mạng với public, private và private data subnet trên 2 AZ; kiểm soát truy cập ra ngoài.
 - **Application Load Balancer:** Định tuyến HTTPS/WebSocket tới task Web kèm health check.
 - **Amazon ECS trên AWS Fargate:** Chạy 5 nhóm dịch vụ — Web serving, Bot (Playwright), STT (VieGem), TTS (VieNeu), Agent — không cần quản lý máy chủ.

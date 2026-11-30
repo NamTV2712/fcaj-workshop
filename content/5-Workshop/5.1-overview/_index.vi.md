@@ -43,7 +43,7 @@ Sau khi hoàn thành các phần bên dưới, ảnh này thể hiện danh sác
 | **Amazon ElastiCache Valkey (`cache.t4g.micro`)** | Stream transcript realtime & pub/sub WebSocket | Độ trễ dưới 1 ms cho luồng phụ đề trực tiếp; Valkey rẻ hơn ~20% so với Redis OSS trên cùng cấu hình. |
 | **Amazon S3 + VPC Gateway Endpoint** | Lưu bản ghi âm, cache VieNeu TTS (`voice-replies/`) & artifact | Bền vững cao, chi phí thấp (`$0.023/GB`), kết hợp Lifecycle Policy và S3 Gateway Endpoint miễn phí (không tốn phí NAT). |
 | **Amazon Bedrock (`amazon.nova-lite-v1:0` / Claude)** | Ghi chú trực tiếp, tóm tắt, dịch song ngữ & Ask TINA | Serverless GenAI trả theo token, không cần thuê GPU 24/7, tích hợp IAM Role không dùng API key cứng. |
-| **Amazon SES (mở rộng)** | Gửi email tổng kết sau cuộc họp (DKIM/SPF/DMARC) | Chi phí siêu thấp (~$0.01/200 email), có sẵn CloudWatch Alarm theo dõi bounce/complaint. |
+| **Amazon SES + Route 53 (mở rộng)** | Gửi email tổng kết sau họp & DNS tên miền riêng (`meettina.site`, DKIM/SPF/DMARC, ACM) | Chi phí siêu thấp (SES ≈$0.02/200 email, Route 53 $0.50/Hosted Zone), có sẵn CloudWatch Alarm theo dõi bounce/complaint. |
 | **IAM, Secrets Manager, KMS, CloudWatch** | Bảo mật, mã hóa, log, metric và cảnh báo | Không hard-code secret trong code/Git; toàn bộ log và cảnh báo tập trung một nơi. |
 
 **Đối chiếu 5 trụ cột AWS Well-Architected Framework:**

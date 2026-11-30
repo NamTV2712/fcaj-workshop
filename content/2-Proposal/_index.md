@@ -79,6 +79,7 @@ TINA uses a containerized architecture on Amazon ECS (AWS Fargate) inside a VPC 
 
 #### AWS Services Used
 - **Amazon CloudFront + AWS WAF:** Global entry point, TLS, caching of static assets and protection against common web attacks.
+- **Amazon Route 53:** Custom domain DNS (`meettina.site`), ACM TLS certificate validation, and DKIM/SPF/DMARC records for Amazon SES.
 - **Amazon VPC, Internet Gateway, NAT Gateway:** Network isolation with public, private and private-data subnets across 2 AZs; controlled outbound access.
 - **Application Load Balancer:** HTTPS/WebSocket routing to the Web task with health checks.
 - **Amazon ECS on AWS Fargate:** Runs five service groups — Web serving, Bot (Playwright), STT (VieGem), TTS (VieNeu), Agent — without managing servers.
