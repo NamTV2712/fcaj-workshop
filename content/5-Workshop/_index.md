@@ -35,7 +35,7 @@ Estimated completion time is **15–20 minutes** using the quick single-stack pa
 - **Live Demo (Staging / Production):** [https://meettina.site](https://meettina.site) *(to save 70–85% on AWS compute costs outside demo hours, this environment is put to `sleep` via `deploy/aws/staging-power.sh` and can be woken in 3–5 minutes via `wake`. Please watch the Demo Video below or contact `lethanhquang094@gmail.com` to open a live interactive session).*
 - **Source Code (GitHub Repository):** [https://github.com/poor-frog/TINA](https://github.com/poor-frog/TINA) *(full application source code, Chrome Extension, and CloudFormation templates under `deploy/aws/`).*
 - **Chrome Extension (Chrome Web Store):** [MeetTINA Extension](https://chromewebstore.google.com/detail/meettina/fcogeajjhhcadbnamadikkefdfmaaiil) *(install directly for one-click bot dispatch and real-time bilingual captions beside Google Meet).*
-- **Demo Video (~5 minutes):** *YouTube / Google Drive link coming soon (walkthrough of Google sign-in, MeetTINA Chrome Extension, Google Meet bot, real-time bilingual VieGem transcription, Ask TINA on Amazon Bedrock, VieNeu TTS, and Amazon SES recap emails).*
+- **Product Demo Video:** [https://youtu.be/XZQa58sDe_c](https://youtu.be/XZQa58sDe_c) *(end-to-end walkthrough of installing the MeetTina Chrome Extension, inviting the bot into Google Meet, real-time transcription, asking TINA during the call, receiving the Amazon SES recap email, using TINA Terminal, plus Knowledge Bases and Live Assist).*
 
 ## Guide Screenshots
 

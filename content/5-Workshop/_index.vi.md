@@ -35,7 +35,7 @@ Thời gian thực hiện khoảng **15–20 phút** nếu chọn lộ trình tr
 - **Live Demo (Production / Staging):** [https://meettina.site](https://meettina.site) *(để tiết kiệm 70–85% chi phí AWS ngoài giờ thực hành, môi trường được đặt ở chế độ `sleep` bằng `deploy/aws/staging-power.sh` và có thể bật lại toàn bộ trong 3–5 phút bằng `wake`. Vui lòng xem Video Demo bên dưới hoặc liên hệ nhóm qua email `lethanhquang094@gmail.com` để mở trải nghiệm trực tiếp).*
 - **Mã nguồn (GitHub Repository):** [https://github.com/poor-frog/TINA](https://github.com/poor-frog/TINA) *(toàn bộ mã nguồn ứng dụng, Chrome Extension và các template CloudFormation trong `deploy/aws/`).*
 - **Chrome Extension (Chrome Web Store):** [MeetTINA Extension](https://chromewebstore.google.com/detail/meettina/fcogeajjhhcadbnamadikkefdfmaaiil) *(cài đặt trực tiếp để gọi bot 1 chạm và xem phụ đề song ngữ ngay cạnh Google Meet).*
-- **Video Demo (~5 phút):** *Đang cập nhật link YouTube / Google Drive (minh họa đăng nhập Google, MeetTINA Chrome Extension, Bot tham gia Google Meet, phiên âm song ngữ VieGem, Ask TINA trên Bedrock, VieNeu TTS và email recap Amazon SES).*
+- **Video Demo sản phẩm:** [https://youtu.be/XZQa58sDe_c](https://youtu.be/XZQa58sDe_c) *(minh họa thực tế cài đặt MeetTina Chrome Extension, mời bot vào Google Meet, ghi lời thoại thời gian thực, hỏi trực tiếp TINA trong cuộc họp, nhận email tổng kết Amazon SES, làm việc trên TINA Terminal, cùng Knowledge Bases và Live Assist).*
 
 ## Ảnh hướng dẫn
 
