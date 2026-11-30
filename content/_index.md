@@ -18,7 +18,9 @@ chapter: false
 
 &emsp; **Major:** Artificial Intelligence
 
-&emsp; **Class / Group:** KimThiem
+&emsp; **Class:** FCAJ - FPT - Season 4
+
+&emsp; **Group:** KimThiem
 
 &emsp; **Internship Company:** Amazon Web Services Viet Nam Company Limited
 

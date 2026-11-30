@@ -18,7 +18,9 @@ chapter: false
 
 &emsp; **Ngành:** Trí Tuệ Nhân Tạo
 
-&emsp; **Lớp / Nhóm:** KimThiem
+&emsp; **Lớp:** FCAJ - FPT - Season 4
+
+&emsp; **Nhóm:** KimThiem
 
 &emsp; **Công ty thực tập:** Công ty TNHH Amazon Web Services Viet Nam
 
