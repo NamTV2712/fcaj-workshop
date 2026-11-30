@@ -53,7 +53,7 @@ TINA sends a bot into the meeting through a headless browser (Playwright). The b
 - **Better follow-through:** Decisions and action items are captured in a searchable record and sent to every attendee.
 - **Data ownership:** All meeting data, recordings and models stay inside the team's own AWS account.
 - **Learning value:** Gives the team hands-on experience with ECS/Fargate, networking, managed databases, generative AI on Bedrock and CI/CD — a reusable foundation for future AI products.
-- **Cost:** **$133.16/month** ($1,597.92/12 months, on-demand in `us-east-1`, Fargate ARM64 & Valkey via [AWS Pricing Calculator](https://calculator.aws/#/estimate?id=03a17d64b5e286883b42df2e2b091fb30dedd557)) for a single pilot environment running 24/7 (see section 6). With off-hours scale-down via `staging-power.sh`, it fits within the team's AWS credits for the internship and pilot period, much lower than per-seat SaaS licenses for 10 users.
+- **Cost:** **$133.66/month** ($1,603.92/12 months, on-demand in `us-east-1`, Fargate ARM64, Valkey & Route 53 via [AWS Pricing Calculator](https://calculator.aws/#/estimate?id=04b53757440e9ad133a92817dd4c845f609a5c2f)) for a single pilot environment running 24/7 (see section 6). With off-hours scale-down via `staging-power.sh`, it fits within the team's AWS credits for the internship and pilot period, much lower than per-seat SaaS licenses for 10 users.
 
 ### 4. Technical Architecture & Implementation
 #### Solution Architecture
@@ -146,7 +146,7 @@ TINA uses a containerized architecture on Amazon ECS (AWS Fargate) inside a VPC 
 | Week 12 | **All Members** | Full system run, record the demo video, complete documentation and presentation, and submit. |
 
 ### 6. Budget Estimation
-Estimates use on-demand prices in `us-east-1` (US East – N. Virginia) via the **[AWS Pricing Calculator](https://calculator.aws/#/estimate?id=03a17d64b5e286883b42df2e2b091fb30dedd557)** ([view public estimate](https://calculator.aws/#/estimate?id=03a17d64b5e286883b42df2e2b091fb30dedd557)) for the pilot workload: ≈10 users, ≈5 meetings/week of about 1 hour (≈20 meeting-hours/month). Always-on services run 24/7; meeting services (Bot, STT, TTS) run only while a meeting is active.
+Estimates use on-demand prices in `us-east-1` (US East – N. Virginia) via the **[AWS Pricing Calculator](https://calculator.aws/#/estimate?id=04b53757440e9ad133a92817dd4c845f609a5c2f)** ([view public estimate](https://calculator.aws/#/estimate?id=04b53757440e9ad133a92817dd4c845f609a5c2f)) for the pilot workload: ≈10 users, ≈5 meetings/week of about 1 hour (≈20 meeting-hours/month). Always-on services run 24/7; meeting services (Bot, STT, TTS) run only while a meeting is active.
 
 ![AWS Pricing Calculator Estimate](/images/2-Proposal/aws-pricing-calculator.png)
 
@@ -162,6 +162,7 @@ Estimates use on-demand prices in `us-east-1` (US East – N. Virginia) via the 
 | | NAT Gateway | 1 gateway, ≈10 GB processed | 33.30 |
 | | Public IPv4 addresses | 3 addresses | 10.95 |
 | | Amazon CloudFront | 10 GB data out, 100K HTTPS req | 0.95 |
+| | Amazon Route 53 | 1 Public Hosted Zone (custom domain DNS & SES DKIM/SPF/DMARC) | 0.50 |
 | **Data** | Amazon RDS PostgreSQL | `db.t4g.micro`, Single-AZ, 20 GB gp3 | 13.98 |
 | | Amazon ElastiCache (Valkey) | `cache.t4g.micro` | 9.34 |
 | | Amazon S3 | 10 GB Standard + PUT/GET requests | 0.26 |
@@ -172,7 +173,7 @@ Estimates use on-demand prices in `us-east-1` (US East – N. Virginia) via the 
 | | AWS KMS | 1 customer managed key, 10K requests | 1.03 |
 | | Amazon CloudWatch | 5 GB logs, 5 standard alarms | 3.02 |
 | | Amazon ECR | 10 GB images | 1.00 |
-| **Total** | **Full pilot architecture (24/7)** | **$1,597.92 / 12 months** | **$133.16** |
+| **Total** | **Full pilot architecture (24/7)** | **$1,603.92 / 12 months** | **$133.66** |
 
 **Cost optimization:** Stopping the Web/Agent tasks, RDS and ElastiCache outside working hours (~10 h/day, weekdays) and removing WAF in the development environment brings the demo/pilot cost to about **$70–80/month**. Further options: Fargate Spot for the Bot/STT/TTS tasks, VPC endpoints for S3/ECR to reduce NAT data charges, and S3 lifecycle rules that move old recordings to cheaper storage classes. AWS Budgets alerts at 50%, 80% and 100% of the monthly limit.
 
