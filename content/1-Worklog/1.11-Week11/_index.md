@@ -13,7 +13,7 @@ pre: " <b> 1.11. </b> "
 
 ### Tasks to be carried out this week:
 
-| Day | Task | Start Date | Completion Date | Reference Material |
+| Day | What I did | Started | Done | Notes |
 | --- | --- | --- | --- | --- |
 | 2 | - Accelerate live VI-to-EN phrase translation with batch draining and lower latency. <br> - Add speaker/turn context, tail priority, language persistence and a copy-clean EN badge. <br> - Update the `meeting-translation.v2` contract docs for batch and context behavior. <br> - Merge PR #26 (`enhance/streamming_translate_Vi2En`). | 23/11/2026 | 23/11/2026 |  |
 | 3 | - Switch to direct HTTP translation, clean up ephemeral workers and add a soft STT thought bubble. <br> - Fix concurrency syntax in GitHub Actions, publish `tina-tts`, make gipformer opt-in and add `workflow_dispatch`. <br> - Declare `TINA_DIRECT_TRANSLATE` in `config.v1` and free extra disk space for the bot build. <br> - Evaluate test results and identify bottlenecks in the translation and deployment flow. | 24/11/2026 | 24/11/2026 |  |

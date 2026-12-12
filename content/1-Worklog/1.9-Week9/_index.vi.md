@@ -13,7 +13,7 @@ pre: " <b> 1.9. </b> "
 
 ### Các công việc cần triển khai trong tuần này:
 
-| Thứ | Công việc | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu |
+| Ngày | Việc đã làm | Bắt đầu | Xong | Ghi chú |
 | --- | --- | --- | --- | --- |
 | 2 | - Làm quen repository TINA: đọc README, AGENTS.md, CONTRIBUTING.md và tìm hiểu kiến trúc (meeting bot, ASR, translation, Knowledge graph, voice assistant). <br> - Chuẩn bị môi trường development: cài Dotenvx, cấu hình private key, chạy `make plan` / `make all`. <br> - Tìm hiểu luồng retrieval & playback của meeting voice assistant, bắt đầu cải thiện độ chính xác và trải nghiệm phát lại. | 09/11/2026 | 09/11/2026 |  |
 | 3 | - Gia cố runtime voice assistant self-hosted; cải thiện grounded answers và stage diagnostics. <br> - Hiển thị LiveKit voice defaults khi chưa chọn meeting. <br> - Sửa lỗi giữ audio ASR qua cửa sổ 30 giây. <br> - Thêm Knowledge sidebar & graph riêng biệt; chia sẻ root Dotenvx key với TTS. | 10/11/2026 | 10/11/2026 |  |

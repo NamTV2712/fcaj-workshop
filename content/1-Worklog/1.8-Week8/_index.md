@@ -15,7 +15,7 @@ pre: " <b> 1.8. </b> "
 
 ### Tasks to be carried out this week:
 
-| Day | Task | Start Date | Completion Date | Reference Material |
+| Day | What I did | Started | Done | Notes |
 | --- | --- | --- | --- | --- |
 | 2 | - Prepare the development branch for live Vietnamese-to-English translation and update the project documentation. <br> - Review the application structure, development workflow, and integration requirements between components. <br> - Configure CI for the live translation branch and improve Git pre-push compatibility on Windows. | 02/11/2026 | 02/11/2026 |  |
 | 3 | - Develop Vietnamese-to-English translation by phrase based on the `meeting-translation.v2` contract, including speaker grouping, phrase boundary detection, state management, and retries. <br> - Build a SQLite translation cache and lease management to avoid duplicate processing between the web application and the extension. <br> - Improve Settings → Models with a dynamic model list, model selection, credential checks, and support for providers such as Groq and OpenAI-compatible. <br> - Integrate translation results into the web application and browser extension while preserving the Vietnamese transcript when a translation is not ready. | 03/11/2026 | 03/11/2026 |  |

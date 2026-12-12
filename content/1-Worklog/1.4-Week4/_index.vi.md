@@ -7,28 +7,23 @@ pre: " <b> 1.4. </b> "
 ---
 ### Mục tiêu tuần 4:
 
-- Xây pipeline transcript gần thời gian thực qua WebSocket.
-- Đảm bảo thứ tự segment, xử lý backpressure và timeout.
-- Đo độ trễ p50/p95 và xác định điểm nghẽn của pipeline.
-- Bổ sung logging, health check và metrics để dễ chẩn đoán.
+Tuần này mình chuyển từ xử lý file sang luồng gần thời gian thực. Mục tiêu là có một pipeline WebSocket nhận audio chunk, trả transcript dần dần và không làm lộn thứ tự segment. Mình cũng muốn đo được độ trễ p50/p95, xử lý backpressure cơ bản và thêm logging/metrics để lúc có lỗi còn biết đường chẩn đoán.
 
-### Các công việc cần triển khai trong tuần này:
+### Những việc mình đã làm trong tuần:
 
-| Ngày | Công việc | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu |
+| Ngày | Việc đã làm | Bắt đầu | Xong | Ghi chú |
 | --- | --- | --- | --- | --- |
-| 2 | - Thiết kế giao thức WebSocket: `start`, `audio_chunk`, `end`, `ack` và `error`. <br> - Thêm `session_id`, `sequence` và timestamp vào từng message. <br> - Ghi tài liệu giao thức ngắn gọn để client và server dùng chung. | 05/10/2026 | 05/10/2026 | [FastAPI WebSockets](https://fastapi.tiangolo.com/advanced/websockets/) |
-| 3 | - Cài đặt endpoint `/ws/audio` trong FastAPI, buffer audio theo session và gọi STT stub. <br> - Trả về partial transcript trong khi nhận chunk và final transcript khi kết thúc. <br> - Xử lý trường hợp client ngắt kết nối giữa chừng. | 06/10/2026 | 06/10/2026 | [Starlette WebSockets](https://www.starlette.io/websockets/) |
-| 4 | - Viết client Python gửi file WAV theo chunk 100 ms, mô phỏng 2 người nói. <br> - Đo latency p50/p95 từ lúc gửi chunk đến khi nhận partial transcript. <br> - Thêm timeout, giới hạn buffer và cơ chế backpressure. | 07/10/2026 | 07/10/2026 | [Python asyncio](https://docs.python.org/3/library/asyncio.html) |
-| 5 | - Thêm structured logging dạng JSON, endpoint `/healthz` và metrics đơn giản (số chunk, số segment, độ trễ). <br> - Chạy thử 3 client đồng thời và ghi lại lỗi mất chunk/thứ tự segment. <br> - Sửa lỗi và chạy lại bài test tải. | 08/10/2026 | 08/10/2026 | [Python logging](https://docs.python.org/3/library/logging.html) |
-| 6 | - Viết `docs/realtime.md` mô tả giao thức, kiến trúc buffer và kết quả đo latency. <br> - Commit code, test client và báo cáo. <br> - Đề xuất hướng tối ưu cho tuần 5. | 09/10/2026 | 09/10/2026 | Repo nội bộ của nhóm |
+| 2 | Mình thiết kế giao thức WebSocket gồm `start`, `audio_chunk`, `end`, `ack` và `error`, thêm `session_id`, `sequence` và timestamp vào từng message. Mình viết một tài liệu ngắn để client và server dùng chung, tránh mỗi bên hiểu một kiểu. | 05/10/2026 | 05/10/2026 | [FastAPI WebSockets](https://fastapi.tiangolo.com/advanced/websockets/) |
+| 3 | Mình cài endpoint `/ws/audio` trong FastAPI, buffer audio theo session và gọi STT stub. Server trả partial transcript trong lúc nhận chunk, final transcript khi kết thúc, và mình xử lý thêm trường hợp client ngắt kết nối giữa chừng. | 06/10/2026 | 06/10/2026 | [Starlette WebSockets](https://www.starlette.io/websockets/) |
+| 4 | Mình viết client Python gửi file WAV theo chunk 100 ms và mô phỏng 2 người nói. Mình đo latency p50/p95 từ lúc gửi chunk đến khi nhận partial transcript, rồi thêm timeout, giới hạn buffer và cơ chế backpressure. | 07/10/2026 | 07/10/2026 | [Python asyncio](https://docs.python.org/3/library/asyncio.html) |
+| 5 | Mình thêm structured logging dạng JSON, endpoint `/healthz` và vài metric đơn giản: số chunk, số segment, độ trễ. Mình chạy thử 3 client đồng thời, ghi lại các lỗi mất chunk/mất thứ tự rồi sửa và chạy lại bài test tải. | 08/10/2026 | 08/10/2026 | [Python logging](https://docs.python.org/3/library/logging.html) |
+| 6 | Mình viết `docs/realtime.md` mô tả giao thức, kiến trúc buffer và kết quả đo latency. Sau khi commit code, test client và báo cáo, mình ghi ra vài hướng tối ưu để tuần 5 thử tiếp. | 09/10/2026 | 09/10/2026 | Repo nội bộ của nhóm |
 
 ### Kết quả đạt được tuần 4:
 
-- Có pipeline WebSocket nhận audio chunk và trả transcript theo thời gian thực.
-- Hiểu rõ latency của pipeline và các yếu tố ảnh hưởng: kích thước chunk, xử lý STT, mạng.
-- Xử lý được backpressure và timeout cơ bản, không làm mất thứ tự segment.
-- Có logging/metrics để chẩn đoán khi chạy nhiều client.
-- Tài liệu giao thức giúp các thành viên khác tích hợp dễ hơn.
+Pipeline đã nhận audio chunk và trả transcript gần như ngay khi người dùng nói, đủ để demo nội bộ. Qua các lần đo, mình thấy latency phụ thuộc chủ yếu vào kích thước chunk và thời gian xử lý STT, còn mạng nội bộ gần như không đáng kể. Phần backpressure và timeout cơ bản đã chạy, segment vẫn giữ đúng thứ tự khi có nhiều client.
+
+Điều mình chưa làm tốt là tối ưu tốc độ: p95 vẫn còn cao hơn kỳ vọng, nhất là khi buffer phải chờ đủ chunk. Logging và metrics giúp mình thấy rõ điểm nghẽn này. Tài liệu giao thức cũng giúp các bạn khác tích hợp thử mà không phải hỏi mình quá nhiều.
 
 ### Sản phẩm bàn giao cho TINA:
 
@@ -39,6 +34,4 @@ pre: " <b> 1.4. </b> "
 
 ### Học thêm trong tuần:
 
-- Ôn Linux/WSL, Bash, `systemd`, `journalctl`, networking và Docker Compose.
-- Lab AWS CLI trên EC2, Lambda shutdown + Slack, CloudWatch/Grafana và Route 53 Resolver.
-- Lab VM Import/Export, DMS/SCT và Tags/Resource Groups.
+Mình ôn Linux/WSL, Bash, `systemd`, `journalctl`, networking và Docker Compose vì tuần này phải debug khá nhiều ở tầng tiến trình. Mình cũng làm các lab AWS CLI trên EC2, Lambda shutdown + Slack, CloudWatch/Grafana và Route 53 Resolver; thêm VM Import/Export, DMS/SCT và Tags/Resource Groups. Mấy lab này giúp mình hiểu cách theo dõi một service đang chạy thật, không chỉ chạy local.

@@ -13,7 +13,7 @@ pre: " <b> 1.10. </b> "
 
 ### Các công việc cần triển khai trong tuần này:
 
-| Thứ | Công việc | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu |
+| Ngày | Việc đã làm | Bắt đầu | Xong | Ghi chú |
 | --- | --- | --- | --- | --- |
 | 2 | - Khôi phục lựa chọn AWS VieGem và căn chỉnh timing voice capture. <br> - Căn chỉnh endpoint STT theo đồng hồ capture và loại bỏ các biến thể chính tả wake-name thu được từ STT. <br> - Hợp nhất `main` vào nhánh `demo/aws`; đưa shared formatter vào bản build Lite và dọn dẹp voice prefix. <br> - Làm mới code graph sau khi tích hợp `main` và merge PR #12 vào `main`. | 16/11/2026 | 16/11/2026 |  |
 | 3 | - Theo dõi, đối chiếu các thay đổi về mail từ các nhánh `feat/post-meeting-email`, `feat/mail-delivery-config`, `fix/shared-smtp-config`. <br> - Tìm hiểu cấu hình SMTP/Resend dùng chung, email follow-up có thương hiệu và đính kèm artifact link. <br> - Tái tạo lỗi thiếu báo cáo follow-up sau cuộc họp, chuẩn bị nhánh `fix/post-meeting-mail-report`. | 17/11/2026 | 17/11/2026 |  |

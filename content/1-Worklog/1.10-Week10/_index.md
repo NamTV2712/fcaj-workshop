@@ -13,7 +13,7 @@ pre: " <b> 1.10. </b> "
 
 ### Tasks to be carried out this week:
 
-| Day | Task | Start Date | Completion Date | Reference Material |
+| Day | What I did | Started | Done | Notes |
 | --- | --- | --- | --- | --- |
 | 2 | - Restore AWS VieGem selection and align voice capture timing. <br> - Align STT endpoints with the capture clock and strip observed STT wake-name spellings. <br> - Merge `main` into the `demo/aws` branch; include the shared formatter in Lite builds and finish voice prefix cleanup. <br> - Refresh the code graph after the `main` integration and merge PR #12 into `main`. | 16/11/2026 | 16/11/2026 |  |
 | 3 | - Follow and cross-check mail changes from the `feat/post-meeting-email`, `feat/mail-delivery-config`, and `fix/shared-smtp-config` branches. <br> - Learn the shared SMTP/Resend setup and branded follow-up emails with artifact links. <br> - Reproduce the missing post-meeting follow-up report issue and prepare the `fix/post-meeting-mail-report` branch. | 17/11/2026 | 17/11/2026 |  |

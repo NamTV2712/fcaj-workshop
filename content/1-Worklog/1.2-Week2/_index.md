@@ -7,27 +7,23 @@ pre: " <b> 1.2. </b> "
 ---
 ### Week 2 Objectives:
 
-- Evaluate Whisper's Vietnamese recognition quality on realistic meeting data.
-- Choose a chunk configuration suitable for a near-real-time pipeline.
-- Package the `/transcribe` API and store sample audio on S3 for team reuse.
+After Week 1 I knew what transcript data looked like, but not whether Vietnamese STT was good enough for TINA. This week I wanted to run Whisper on a few short meeting clips, measure WER and choose a chunk size that would work for the pipeline. I also aimed to package a `/transcribe` API and store sample audio on S3 so the team could reuse it.
 
-### Tasks to be carried out this week:
+### What I worked on this week:
 
-| Day | Task | Start Date | Completion Date | Reference Material |
+| Day | What I did | Started | Done | Notes |
 | --- | --- | --- | --- | --- |
-| 2 | - Install `faster-whisper` in WSL2 and prepare three short Vietnamese clips (10–30 seconds) from self-created data. <br> - Run the `small` and `medium` models and measure CPU processing time. <br> - Record model size and RAM usage. | 21/09/2026 | 21/09/2026 | [faster-whisper](https://github.com/SYSTRAN/faster-whisper) |
-| 3 | - Manually evaluate WER on the three clips, focusing on Vietnamese diacritics, domain terms and proper nouns. <br> - Compare 5s, 10s and 30s chunks: latency, smoothness and the number of segments cut mid-sentence. <br> - Note the impact of noise and overlapping speakers. | 22/09/2026 | 22/09/2026 | [OpenAI Whisper](https://github.com/openai/whisper) |
-| 4 | - Write a FastAPI `/transcribe` endpoint that accepts an audio file and returns JSON with `text`, `segments` and `language`. <br> - Limit uploads to 10 MB and accept only WAV/MP3. <br> - Add error handling for silent or too-short audio. | 23/09/2026 | 23/09/2026 | [FastAPI](https://fastapi.tiangolo.com/) |
-| 5 | - Create a lab S3 bucket and an IAM Role that only allows read/write under the `audio-samples/` prefix. <br> - Upload the three sample clips, test the endpoint with files downloaded from S3 and measure response time. <br> - Note the estimated cost of STT and audio storage. | 24/09/2026 | 24/09/2026 | [Amazon S3](https://docs.aws.amazon.com/AmazonS3/latest/userguide/) |
-| 6 | - Write `docs/stt-benchmark.md` summarizing WER, latency and the recommended chunk configuration. <br> - Clean up the test bucket/IAM Role and check Billing. <br> - Propose the pipeline: audio chunk → STT → segment → database. | 25/09/2026 | 25/09/2026 | [AWS Billing](https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/) |
+| 2 | I installed `faster-whisper` in WSL2 and prepared three short Vietnamese clips (10–30 seconds) from self-created data. I ran the `small` and `medium` models, measured CPU processing time, and recorded model size and RAM usage. | 21/09/2026 | 21/09/2026 | [faster-whisper](https://github.com/SYSTRAN/faster-whisper) |
+| 3 | I listened back to each clip and scored WER by hand, paying attention to Vietnamese diacritics, domain terms and proper nouns. Then I compared 5s, 10s and 30s chunks for latency, smoothness and the number of segments cut mid-sentence; noise and overlapping speakers went into a separate note because I could not handle them yet. | 22/09/2026 | 22/09/2026 | [OpenAI Whisper](https://github.com/openai/whisper) |
+| 4 | I wrote a FastAPI `/transcribe` endpoint that accepts an audio file and returns `text`, `segments` and `language`. It limits uploads to 10 MB, accepts only WAV/MP3, and handles silent or too-short files. | 23/09/2026 | 23/09/2026 | [FastAPI](https://fastapi.tiangolo.com/) |
+| 5 | I created a lab S3 bucket and an IAM Role that can only read/write under the `audio-samples/` prefix. I uploaded the three clips, called the endpoint with files downloaded from S3 and measured response time; at the end of the day I noted the estimated STT and storage cost. | 24/09/2026 | 24/09/2026 | [Amazon S3](https://docs.aws.amazon.com/AmazonS3/latest/userguide/) |
+| 6 | I wrote `docs/stt-benchmark.md` with WER, latency and the recommended chunk configuration. After cleaning up the test bucket/IAM Role and checking Billing, I sketched the pipeline: audio chunk → STT → segment → database, ready for Week 3. | 25/09/2026 | 25/09/2026 | [AWS Billing](https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/) |
 
 ### Week 2 Achievements:
 
-- Understand Whisper's Vietnamese STT quality on short meeting data and its common failure cases.
-- Selected a chunk configuration that balances latency and accuracy.
-- Have a local `/transcribe` API ready to integrate into the pipeline.
-- Understand how to use an IAM Role instead of access keys when reading audio from S3.
-- Have a benchmark table and a clear pipeline proposal for Week 3.
+I now know where Whisper works well in Vietnamese and where it breaks. Short, clean sentences came out reasonably well, but proper nouns and domain terms were often misspelled, and overlapping speech lost words almost completely. From the comparison table I picked 10-second chunks: 5 seconds was faster but cut too many sentences, while 30 seconds made the UI feel slow.
+
+The `/transcribe` API runs locally and is ready to integrate. I also understand better how to use an IAM Role instead of access keys when reading audio from S3. The benchmark and pipeline proposal are documented, so Week 3 does not need to start from scratch.
 
 ### Deliverables for TINA:
 
@@ -38,6 +34,4 @@ pre: " <b> 1.2. </b> "
 
 ### Additional learning this week:
 
-- Review IAM, VPC, EC2 and IAM Roles; practice with Cloud9.
-- Complete four Coursera NLP courses: Classification & Vector Spaces, Probabilistic Models, Sequence Models and Attention Models.
-- Read the **Attention Is All You Need** paper and note its connection to STT/transcripts.
+I reviewed IAM, VPC, EC2 and IAM Roles, and practiced a bit more with Cloud9. On the NLP side I finished four Coursera courses: Classification & Vector Spaces, Probabilistic Models, Sequence Models and Attention Models. I also reread **Attention Is All You Need** and noted what could apply to STT/transcripts, especially how a model keeps context across segments.

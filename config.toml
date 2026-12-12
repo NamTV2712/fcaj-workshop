@@ -17,6 +17,7 @@ home = [ "HTML", "RSS", "JSON"]
   editURL = ""
   description = ""
   author = "thienlh@thienlu.com"
+  custom_css = ["css/custom.css"]
   showVisitedLinks = true
   disableBreadcrumb = false
   disableNextPrev = false

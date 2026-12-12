@@ -7,28 +7,23 @@ pre: " <b> 1.3. </b> "
 ---
 ### Week 3 Objectives:
 
-- Validate whether a bot can join a meeting and identify Playwright's technical limits.
-- Design the v1 data schema for meetings, participants, transcripts and notes.
-- Run a local stack with the web API and PostgreSQL via Docker Compose.
-- Write an ADR for the bot approach so the team shares the same direction.
+This week I wanted to test an important assumption: can a bot join a meeting through Playwright, and if so, where are the limits? In parallel, I needed to settle the v1 data schema for meetings, participants, transcripts and notes. I also aimed to get a local stack running with Docker Compose and write an ADR so the team shared the same direction.
 
-### Tasks to be carried out this week:
+### What I worked on this week:
 
-| Day | Task | Start Date | Completion Date | Reference Material |
+| Day | What I did | Started | Done | Notes |
 | --- | --- | --- | --- | --- |
-| 2 | - Build an HTML mock meeting page for bot experiments. <br> - Write a headless Playwright script that opens the page, reads the participant list and chat, and records join/leave events. <br> - Confirm Playwright cannot directly capture tab audio; note the alternatives: virtual audio device, a dedicated bot or a meeting API. | 28/09/2026 | 28/09/2026 | [Playwright](https://playwright.dev/python/) |
-| 3 | - Design schema v1: `meetings`, `participants`, `transcript_segments`, `notes`. <br> - Write the SQL migration, create foreign keys and an index on `meeting_id` + `start_ms`. <br> - Test the schema with local PostgreSQL and sample transcript data. | 29/09/2026 | 29/09/2026 | [PostgreSQL Documentation](https://www.postgresql.org/docs/) |
-| 4 | - Write a Dockerfile for FastAPI and a `docker-compose.yml` with `web` + `postgres`. <br> - Add health checks, volumes and sample environment variables. <br> - Write a script to import transcript JSON into the database and run an end-to-end test. | 30/09/2026 | 30/09/2026 | [Docker Compose](https://docs.docker.com/compose/) |
-| 5 | - Write ADR-001: compare Playwright + virtual audio, a meeting bot SDK/API and a separate audio capture path. <br> - Choose the MVP direction and record risks around terms of service, reliability and cost. <br> - Review the ADR with the mentor. | 01/10/2026 | 01/10/2026 | [Architecture Decision Records](https://adr.github.io/) |
-| 6 | - Review the schema with the team and adjust foreign keys and indexes based on feedback. <br> - Write `docs/data-model.md` describing table relationships and the data lifecycle. <br> - Commit the schema, Compose file and ADR to the repository. | 02/10/2026 | 02/10/2026 | Team internal repository |
+| 2 | I built an HTML mock meeting page and wrote a headless Playwright script to open it, read the participant list and chat, and record join/leave events. After testing, I confirmed Playwright cannot directly capture tab audio; I noted three alternatives: a virtual audio device, a dedicated bot, or a meeting API. | 28/09/2026 | 28/09/2026 | [Playwright](https://playwright.dev/python/) |
+| 3 | I designed schema v1 with `meetings`, `participants`, `transcript_segments` and `notes`. I wrote the SQL migration, created foreign keys and an index on `meeting_id` + `start_ms`, then tested it with local PostgreSQL and sample transcript data. | 29/09/2026 | 29/09/2026 | [PostgreSQL Documentation](https://www.postgresql.org/docs/) |
+| 4 | I wrote a Dockerfile for FastAPI and a `docker-compose.yml` with `web` + `postgres`, plus health checks, volumes and sample environment variables. Then I wrote a script to import transcript JSON into the database and ran an end-to-end test. | 30/09/2026 | 30/09/2026 | [Docker Compose](https://docs.docker.com/compose/) |
+| 5 | I wrote ADR-001 comparing three bot directions: Playwright + virtual audio, a meeting bot SDK/API, and a separate audio capture path. I picked the MVP direction, recorded the risks around terms of service, reliability and cost, and reviewed the ADR with my mentor. | 01/10/2026 | 01/10/2026 | [Architecture Decision Records](https://adr.github.io/) |
+| 6 | I reviewed the schema with the team and adjusted foreign keys and indexes after feedback. I also wrote `docs/data-model.md` describing the table relationships and data lifecycle, then committed the schema, Compose file and ADR. | 02/10/2026 | 02/10/2026 | Team internal repository |
 
 ### Week 3 Achievements:
 
-- Clearly understand Playwright's limitations for audio capture and the alternatives.
-- Have a v1 schema running on PostgreSQL with sample data.
-- The local `web + postgres` stack runs reliably and imports transcripts.
-- ADR-001 aligns the team on the bot direction for the MVP.
-- Learned how to organize migrations and indexes for larger data volumes.
+The clearest result was understanding that Playwright only solves the browser-control part, not audio capture. That saved the team from going further down the wrong path. Schema v1 runs on PostgreSQL with sample data, and the `web + postgres` stack became stable after a few health-check fixes.
+
+ADR-001 took the most care this week because it affects the whole architecture later. I was not confident the bot approach would be stable in a real environment, so I documented the risks instead of drawing a premature conclusion. Organizing migrations and indexes also prepared me for larger data volumes in later weeks.
 
 ### Deliverables for TINA:
 
@@ -39,6 +34,4 @@ pre: " <b> 1.3. </b> "
 
 ### Additional learning this week:
 
-- **Hosting a Static Website with Amazon S3** and **Creating a Database with Amazon RDS** labs.
-- **Optimizing Compute Costs with Amazon Lightsail** and **Automating Application Scaling with Amazon EC2 Auto Scaling** labs.
-- Review WSL 2 + Ubuntu, basic Linux commands and Docker images/containers/volumes.
+I did the **Hosting a Static Website with Amazon S3** and **Creating a Database with Amazon RDS** labs, then added **Optimizing Compute Costs with Amazon Lightsail** and **Automating Application Scaling with Amazon EC2 Auto Scaling**. I also reviewed WSL 2 + Ubuntu, basic Linux commands and how Docker manages images/containers/volumes, since I used them almost every day this week.

@@ -13,7 +13,7 @@ pre: " <b> 1.11. </b> "
 
 ### Các công việc cần triển khai trong tuần này:
 
-| Thứ | Công việc | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu |
+| Ngày | Việc đã làm | Bắt đầu | Xong | Ghi chú |
 | --- | --- | --- | --- | --- |
 | 2 | - Tăng tốc dịch trực tiếp từng cụm Việt → Anh, thêm cơ chế batch drain và giảm độ trễ. <br> - Bổ sung ngữ cảnh người nói/lượt thoại, ưu tiên đoạn cuối, lưu lựa chọn ngôn ngữ và làm sạch badge EN. <br> - Cập nhật tài liệu contract `meeting-translation.v2` cho chế độ hàng loạt và ngữ cảnh. <br> - Merge PR #26 (`enhance/streamming_translate_Vi2En`). | 23/11/2026 | 23/11/2026 |  |
 | 3 | - Chuyển sang dịch qua HTTP trực tiếp, dọn worker tạm và thêm "thought bubble" STT mềm. <br> - Sửa cú pháp concurrency trong GitHub Actions, publish image `tina-tts`, cho phép bật gipformer theo lựa chọn và thêm `workflow_dispatch`. <br> - Khai báo `TINA_DIRECT_TRANSLATE` trong `config.v1` và dọn dung lượng đĩa cho bản build bot. <br> - Đánh giá kết quả kiểm thử, xác định các điểm nghẽn của luồng dịch và deploy. | 24/11/2026 | 24/11/2026 |  |

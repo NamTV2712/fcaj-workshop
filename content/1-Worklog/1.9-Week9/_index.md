@@ -13,7 +13,7 @@ pre: " <b> 1.9. </b> "
 
 ### Tasks to be carried out this week:
 
-| Day | Task | Start Date | Completion Date | Reference Material |
+| Day | What I did | Started | Done | Notes |
 | --- | --- | --- | --- | --- |
 | 2 | - Get familiar with the TINA repository: read README, AGENTS.md, CONTRIBUTING.md and learn the architecture (meeting bot, ASR, translation, Knowledge graph, voice assistant). <br> - Prepare the development environment: install Dotenvx, configure the private key, run `make plan` / `make all`. <br> - Study the retrieval & playback flow of the meeting voice assistant and start improving accuracy and playback experience. | 09/11/2026 | 09/11/2026 |  |
 | 3 | - Harden the self-hosted voice assistant runtime; improve grounded answers and stage diagnostics. <br> - Show LiveKit voice defaults without selecting a meeting. <br> - Fix preserving ASR audio across the 30-second window. <br> - Add a dedicated Knowledge sidebar & graph; share the root Dotenvx key with TTS. | 10/11/2026 | 10/11/2026 |  |

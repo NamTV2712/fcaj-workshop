@@ -7,28 +7,23 @@ pre: " <b> 1.7. </b> "
 ---
 ### Mục tiêu tuần 7:
 
-- Chốt kiến trúc AWS cho TINA và tài liệu hóa các luồng chính.
-- Ước tính chi phí cho hai kịch bản sử dụng.
-- Tạo skeleton CloudFormation và CI cho hạ tầng lab.
-- Chuẩn bị baseline và thiết kế cho U4 – Retained Meeting Experience.
+Tuần này mình gác lại phần code tính năng để nhìn TINA ở mức hệ thống. Mình muốn chốt kiến trúc AWS, viết ra các luồng chính và ước tính chi phí cho hai kịch bản sử dụng. Mình cũng cần dựng skeleton CloudFormation, một CI tối thiểu và chuẩn bị baseline cho U4 – Retained Meeting Experience.
 
-### Các công việc cần triển khai trong tuần này:
+### Những việc mình đã làm trong tuần:
 
-| Thứ | Công việc | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu |
+| Ngày | Việc đã làm | Bắt đầu | Xong | Ghi chú |
 | --- | --- | --- | --- | --- |
-| 2 | - Vẽ kiến trúc AWS: CloudFront + WAF → ALB → ECS Fargate cho `web`, `bot`, `agent`; RDS PostgreSQL, ElastiCache Valkey, S3, Bedrock và SES. <br> - Bổ sung VPC endpoint cho S3/ECR và ghi chú luồng REST/WebSocket/audio. <br> - Review sơ đồ với nhóm và chốt các thành phần cho MVP. | 26/10/2026 | 26/10/2026 | [AWS Architecture Center](https://aws.amazon.com/architecture/) |
-| 3 | - Ước tính chi phí bằng AWS Pricing Calculator cho 2 kịch bản: demo 2 giờ/ngày và 8 giờ/ngày. <br> - Xác định cost driver chính: Fargate, NAT Gateway, Bedrock và lưu trữ. <br> - Ghi rõ giả định về số cuộc họp, thời lượng và số người dùng. | 27/10/2026 | 27/10/2026 | [AWS Pricing Calculator](https://calculator.aws/) |
-| 4 | - Viết CloudFormation skeleton `infra/lab/foundation.yaml` gồm S3, ECR và IAM Role cho các task. <br> - Tạo GitHub Actions CI chạy lint, pytest và docker build; không deploy production. <br> - Kiểm tra stack bằng `validate-template` và dọn tài nguyên lab. | 28/10/2026 | 28/10/2026 | [AWS CloudFormation](https://docs.aws.amazon.com/cloudformation/) |
-| 5 | - Tạo workspace U4 với branch `feature/u4-retained-meeting`, đồng bộ `main` và ghi baseline commit. <br> - Cài dependencies, chạy backend/extension checks và ghi lại các lỗi baseline. <br> - Đọc acceptance criteria của U4 và xác định phụ thuộc vào U1/U2/U3/U5. | 29/10/2026 | 29/10/2026 | Repo nội bộ của nhóm |
-| 6 | - Thiết kế luồng history/detail/export/delete/receipt/navigation và các trạng thái loading/error. <br> - Định nghĩa NFR: access control, pagination, retention, reliability, accessibility và performance. <br> - Viết `docs/u4-design.md`, review với mentor và chốt kế hoạch triển khai. | 30/10/2026 | 30/10/2026 | Repo nội bộ của nhóm |
+| 2 | Mình vẽ kiến trúc AWS: CloudFront + WAF → ALB → ECS Fargate cho `web`, `bot`, `agent`; phía sau là RDS PostgreSQL, ElastiCache Valkey, S3, Bedrock và SES. Mình bổ sung VPC endpoint cho S3/ECR, ghi chú luồng REST/WebSocket/audio rồi review sơ đồ với nhóm để chốt các thành phần MVP. | 26/10/2026 | 26/10/2026 | [AWS Architecture Center](https://aws.amazon.com/architecture/) |
+| 3 | Mình ước tính chi phí bằng AWS Pricing Calculator cho 2 kịch bản: demo 2 giờ/ngày và 8 giờ/ngày. Kết quả cho thấy Fargate, NAT Gateway, Bedrock và lưu trữ là các cost driver chính; mình ghi rõ giả định về số cuộc họp, thời lượng và số người dùng. | 27/10/2026 | 27/10/2026 | [AWS Pricing Calculator](https://calculator.aws/) |
+| 4 | Mình viết CloudFormation skeleton `infra/lab/foundation.yaml` gồm S3, ECR và IAM Role cho các task. Mình tạo GitHub Actions CI chạy lint, pytest và docker build (không deploy production), sau đó validate template và dọn tài nguyên lab. | 28/10/2026 | 28/10/2026 | [AWS CloudFormation](https://docs.aws.amazon.com/cloudformation/) |
+| 5 | Mình tạo workspace U4 với branch `feature/u4-retained-meeting`, đồng bộ `main` và ghi baseline commit. Mình cài dependencies, chạy backend/extension checks, ghi lại các lỗi baseline và đọc acceptance criteria của U4 để xác định phụ thuộc vào U1/U2/U3/U5. | 29/10/2026 | 29/10/2026 | Repo nội bộ của nhóm |
+| 6 | Mình thiết kế luồng history/detail/export/delete/receipt/navigation và các trạng thái loading/error. Mình định nghĩa NFR gồm access control, pagination, retention, reliability, accessibility và performance, viết `docs/u4-design.md` rồi review với mentor trước khi chốt kế hoạch triển khai. | 30/10/2026 | 30/10/2026 | Repo nội bộ của nhóm |
 
 ### Kết quả đạt được tuần 7:
 
-- Có kiến trúc AWS v1.0 thống nhất cho TINA, bám sát proposal.
-- Có cost model cho hai kịch bản và biết thành phần nào chiếm chi phí lớn.
-- Có skeleton CloudFormation và CI cơ bản để cả nhóm dùng chung.
-- Có baseline U4 rõ ràng, gồm commit, môi trường và các lỗi hiện có.
-- Có tài liệu thiết kế U4 với acceptance criteria, luồng và NFR.
+Nhóm đã có kiến trúc AWS v1.0 thống nhất, bám sát proposal và đủ rõ để bắt đầu triển khai. Mình cũng có cost model cho hai kịch bản, biết thành phần nào chiếm chi phí lớn nhất để sau này tối ưu. Skeleton CloudFormation và CI cơ bản giúp cả nhóm dùng chung thay vì mỗi người dựng một kiểu.
+
+Phần U4 mất khá nhiều thời gian vì phải đọc lại code cũ và xác định baseline. Mình đã ghi lại commit, môi trường và các lỗi hiện có, đồng thời viết design document với acceptance criteria, luồng và NFR. Kế hoạch triển khai thì đã chốt, nhưng mình biết vẫn sẽ phải điều chỉnh khi bắt tay vào code.
 
 ### Sản phẩm bàn giao cho TINA:
 
@@ -39,6 +34,4 @@ pre: " <b> 1.7. </b> "
 
 ### Học thêm trong tuần:
 
-- Ôn SQS, SNS, EventBridge, retry và DLQ cho xử lý sự kiện.
-- Ôn CloudFormation, ECS/Fargate, RDS/ElastiCache, CloudFront/WAF, SES và Route 53.
-- Ôn thiết kế kiến trúc, NFR và quy trình review tài liệu kỹ thuật.
+Mình ôn SQS, SNS, EventBridge, retry và DLQ cho xử lý sự kiện. Mình cũng xem lại CloudFormation, ECS/Fargate, RDS/ElastiCache, CloudFront/WAF, SES và Route 53 vì tuần này phải dùng đến chúng trong sơ đồ kiến trúc. Cuối tuần mình dành thời gian đọc thêm về thiết kế kiến trúc, NFR và quy trình review tài liệu kỹ thuật.

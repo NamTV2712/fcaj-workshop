@@ -15,7 +15,7 @@ pre: " <b> 1.8. </b> "
 
 ### Các công việc cần triển khai trong tuần này:
 
-| Thứ | Công việc | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu |
+| Ngày | Việc đã làm | Bắt đầu | Xong | Ghi chú |
 | --- | --- | --- | --- | --- |
 | 2 | - Chuẩn bị nhánh phát triển cho chức năng dịch trực tiếp tiếng Việt sang tiếng Anh và cập nhật tài liệu dự án. <br> - Kiểm tra cấu trúc ứng dụng, quy trình phát triển và các yêu cầu tích hợp giữa các thành phần. <br> - Cấu hình CI cho nhánh live translation và cải thiện khả năng tương thích của Git pre-push trên Windows. | 02/11/2026 | 02/11/2026 |  |
 | 3 | - Phát triển chức năng dịch tiếng Việt sang tiếng Anh theo từng cụm dựa trên contract `meeting-translation.v2`, bao gồm phân nhóm theo người nói, xác định ranh giới cụm, quản lý trạng thái và retry. <br> - Xây dựng cơ chế lưu cache bản dịch bằng SQLite và quản lý lease để tránh xử lý trùng lặp giữa web và extension. <br> - Cải thiện Settings → Models với danh sách mô hình động, lựa chọn model, kiểm tra credentials và hỗ trợ các provider như Groq và OpenAI-compatible. <br> - Tích hợp kết quả dịch vào ứng dụng web và browser extension, đồng thời giữ nguyên transcript tiếng Việt khi bản dịch chưa sẵn sàng. | 03/11/2026 | 03/11/2026 |  |
