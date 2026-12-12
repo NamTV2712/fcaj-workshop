@@ -6,7 +6,7 @@ chapter: false
 pre: " <b> 1. </b> "
 ---
 
-Nhật ký này ghi lại quá trình thực tập **First Cloud AI Journey (FCAJ)** từ ngày **14/09/2026** đến ngày **14/12/2026**, bao gồm mục tiêu, công việc hằng ngày và kết quả từng tuần — từ khảo sát vấn đề, thử nghiệm kỹ thuật đến thiết kế và phát triển **TINA – trợ lý cuộc họp AI trên AWS**.
+Nhật ký này ghi lại quá trình thực tập **First Cloud AI Journey (FCAJ)** từ ngày **14/09/2026** đến ngày **14/12/2026**, bao gồm mục tiêu, công việc hằng ngày và kết quả từng tuần — từ khảo sát vấn đề, thử nghiệm kỹ thuật đến thiết kế và phát triển **TINA – trợ lý cuộc họp AI trên AWS**. Mã nguồn của dự án nằm tại [github.com/poor-frog/TINA](https://github.com/poor-frog/TINA).
 
 ### Nhật ký theo tuần
 

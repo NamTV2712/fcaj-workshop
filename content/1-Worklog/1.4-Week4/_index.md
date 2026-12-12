@@ -17,7 +17,7 @@ This week I moved from file processing to a near-real-time flow. The goal was a 
 | 3 | I implemented the `/ws/audio` endpoint in FastAPI, buffered audio per session and called the STT stub. The server returns partial transcripts while receiving chunks and a final transcript at the end; I also handled clients disconnecting mid-session. | 06/10/2026 | 06/10/2026 | [Starlette WebSockets](https://www.starlette.io/websockets/) |
 | 4 | I wrote a Python client that sends a WAV file in 100 ms chunks and simulates two speakers. I measured p50/p95 latency from sending a chunk to receiving a partial transcript, then added timeouts, buffer limits and basic backpressure. | 07/10/2026 | 07/10/2026 | [Python asyncio](https://docs.python.org/3/library/asyncio.html) |
 | 5 | I added JSON structured logging, a `/healthz` endpoint and simple metrics: chunk count, segment count and latency. I ran three concurrent clients, recorded missing-chunk/ordering issues, fixed them and reran the load test. | 08/10/2026 | 08/10/2026 | [Python logging](https://docs.python.org/3/library/logging.html) |
-| 6 | I wrote `docs/realtime.md` describing the protocol, buffering architecture and latency results. After committing the code, test client and report, I listed a few optimization directions for Week 5. | 09/10/2026 | 09/10/2026 | Team internal repository |
+| 6 | I wrote `docs/realtime.md` describing the protocol, buffering architecture and latency results. After committing the code, test client and report, I listed a few optimization directions for Week 5. | 09/10/2026 | 09/10/2026 | [TINA repository](https://github.com/poor-frog/TINA) |
 
 ### Week 4 Achievements:
 

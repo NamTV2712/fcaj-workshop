@@ -6,7 +6,7 @@ chapter: false
 pre: " <b> 1. </b> "
 ---
 
-This worklog covers the First Cloud AI Journey (FCAJ) internship period from **14 September 2026** to **14 December 2026**. I recorded my objectives, daily tasks, and weekly outcomes — from problem discovery and technical spikes to designing and building **TINA – an AI meeting assistant on AWS**.
+This worklog covers the First Cloud AI Journey (FCAJ) internship period from **14 September 2026** to **14 December 2026**. I recorded my objectives, daily tasks, and weekly outcomes — from problem discovery and technical spikes to designing and building **TINA – an AI meeting assistant on AWS**. The project source code is at [github.com/poor-frog/TINA](https://github.com/poor-frog/TINA).
 
 ### Weekly entries
 

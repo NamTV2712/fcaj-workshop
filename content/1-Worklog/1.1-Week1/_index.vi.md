@@ -17,7 +17,7 @@ Tuần đầu tiên mình dành để hiểu vấn đề ghi chú cuộc họp t
 | 3 | Mình xem cách Google Meet, Zoom và Jitsi xuất transcript, rồi tạo 3 file JSON mẫu với các trường `speaker`, `start`, `end`, `text`. Sau khi đối chiếu, mình viết `schema/transcript.schema.json` để cả nhóm dùng chung một chuẩn dữ liệu. | 15/09/2026 | 15/09/2026 | [JSON Schema](https://json-schema.org/) |
 | 4 | Mình viết `tools/parse_transcript.py` để đọc JSON, tính thời lượng nói theo từng người, đếm từ và thử phát hiện câu hỏi/action item bằng regex. Phần test mình bổ sung các case thiếu timestamp và câu tiếng Việt có dấu. | 16/09/2026 | 16/09/2026 | [Python Documentation](https://docs.python.org/3/) |
 | 5 | Mình chạy parser trên 3 transcript mẫu và vẽ biểu đồ speaking time. Regex bắt được khá nhiều câu hỏi nhưng cũng có false positive, nhất là khi người nói dùng từ "không" hoặc câu đùa. Mình ghi lại các case sai để tính hướng thay bằng model phân loại sau này. | 17/09/2026 | 17/09/2026 | [Matplotlib Documentation](https://matplotlib.org/) |
-| 6 | Mình dựng repo `tina-spike`, viết README, tạo issue board và thống nhất quy ước commit. Cuối ngày mình tổng hợp `docs/discovery.md` gồm problem statement, persona, phạm vi và kế hoạch 11 tuần, rồi review lại với mentor trước khi chốt việc tuần 2. | 18/09/2026 | 18/09/2026 | Repo nội bộ của nhóm |
+| 6 | Mình dựng [repo TINA](https://github.com/poor-frog/TINA), viết README, tạo issue board và thống nhất quy ước commit. Cuối ngày mình tổng hợp `docs/discovery.md` gồm problem statement, persona, phạm vi và kế hoạch 11 tuần, rồi review lại với mentor trước khi chốt việc tuần 2. | 18/09/2026 | 18/09/2026 | [Repo TINA](https://github.com/poor-frog/TINA) |
 
 ### Kết quả đạt được tuần 1:
 

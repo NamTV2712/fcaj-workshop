@@ -17,7 +17,7 @@ This week I started using Amazon Bedrock to turn transcripts into summaries, dec
 | 3 | I implemented the `summarize` service, called Bedrock with retry/timeout and validated the returned JSON. Each request logged token usage and response time; I tested three sample transcripts and recorded JSON parsing errors and fixes. | 13/10/2026 | 13/10/2026 | [Bedrock InvokeModel](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_runtime_InvokeModel.html) |
 | 4 | I built an evaluation set of 10 synthetic meetings with short transcripts and defined a four-criterion rubric: content coverage, decisions, action items and hallucination. Then I compared two prompts and two temperature levels, recording results in a table. | 14/10/2026 | 14/10/2026 | Internal evaluation dataset |
 | 5 | I analyzed the results, picked the best prompt and noted where the model hallucinated. I added an email/phone redaction step before sending transcripts to Bedrock, plus a fallback prompt and handling for invalid JSON. | 15/10/2026 | 15/10/2026 | [Amazon Comprehend PII](https://docs.aws.amazon.com/comprehend/latest/dg/how-pii.html) |
-| 6 | I wrote `docs/summary-eval.md` summarizing the rubric, results and prompt decision. After committing the service, prompts and evaluation set, I listed improvement directions for Week 6. | 16/10/2026 | 16/10/2026 | Team internal repository |
+| 6 | I wrote `docs/summary-eval.md` summarizing the rubric, results and prompt decision. After committing the service, prompts and evaluation set, I listed improvement directions for Week 6. | 16/10/2026 | 16/10/2026 | [TINA repository](https://github.com/poor-frog/TINA) |
 
 ### Week 5 Achievements:
 

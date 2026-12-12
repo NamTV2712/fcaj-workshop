@@ -17,7 +17,7 @@ Tuần này mình bắt đầu dùng Amazon Bedrock để biến transcript thà
 | 3 | Mình cài service `summarize`, gọi Bedrock với retry/timeout và validate JSON trả về. Mỗi request mình log token usage và thời gian phản hồi, rồi test với 3 transcript mẫu để ghi lại các lỗi parse JSON và cách khắc phục. | 13/10/2026 | 13/10/2026 | [Bedrock InvokeModel](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_runtime_InvokeModel.html) |
 | 4 | Mình tạo bộ eval gồm 10 cuộc họp giả lập với transcript ngắn, định nghĩa rubric 4 tiêu chí: độ phủ nội dung, decisions, action items và hallucination. Sau đó mình so sánh 2 prompt và 2 mức temperature, ghi kết quả vào bảng. | 14/10/2026 | 14/10/2026 | Bộ dữ liệu eval nội bộ |
 | 5 | Mình phân tích kết quả eval, chọn prompt tốt nhất và ghi lại các trường hợp model bịa thông tin. Mình thêm bước redact email/số điện thoại trước khi gửi transcript lên Bedrock, đồng thời viết fallback prompt và xử lý JSON không hợp lệ. | 15/10/2026 | 15/10/2026 | [Amazon Comprehend PII](https://docs.aws.amazon.com/comprehend/latest/dg/how-pii.html) |
-| 6 | Mình viết `docs/summary-eval.md` tổng hợp rubric, kết quả và quyết định chọn prompt. Sau khi commit service, prompt và bộ eval, mình ghi ra vài hướng cải thiện cho tuần 6. | 16/10/2026 | 16/10/2026 | Repo nội bộ của nhóm |
+| 6 | Mình viết `docs/summary-eval.md` tổng hợp rubric, kết quả và quyết định chọn prompt. Sau khi commit service, prompt và bộ eval, mình ghi ra vài hướng cải thiện cho tuần 6. | 16/10/2026 | 16/10/2026 | [Repo TINA](https://github.com/poor-frog/TINA) |
 
 ### Kết quả đạt được tuần 5:
 

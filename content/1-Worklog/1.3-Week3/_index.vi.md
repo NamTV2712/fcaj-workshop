@@ -17,7 +17,7 @@ Tuần này mình muốn kiểm chứng một giả định khá quan trọng: b
 | 3 | Mình thiết kế schema v1 gồm `meetings`, `participants`, `transcript_segments` và `notes`. Mình viết migration SQL, tạo khóa ngoại và index theo `meeting_id` + `start_ms`, rồi test với PostgreSQL local và dữ liệu transcript mẫu. | 29/09/2026 | 29/09/2026 | [PostgreSQL Documentation](https://www.postgresql.org/docs/) |
 | 4 | Mình viết Dockerfile cho FastAPI và `docker-compose.yml` gồm `web` + `postgres`, thêm healthcheck, volume và biến môi trường mẫu. Sau đó mình viết script import transcript JSON vào database và chạy thử end-to-end. | 30/09/2026 | 30/09/2026 | [Docker Compose](https://docs.docker.com/compose/) |
 | 5 | Mình viết ADR-001 so sánh ba hướng bot: Playwright + virtual audio, meeting bot SDK/API và thu audio riêng. Mình chọn hướng cho MVP, ghi rõ rủi ro về điều khoản sử dụng, độ ổn định và chi phí, rồi đem ADR đi review với mentor. | 01/10/2026 | 01/10/2026 | [Architecture Decision Records](https://adr.github.io/) |
-| 6 | Mình review schema với nhóm và sửa lại khóa ngoại, index sau góp ý. Mình viết thêm `docs/data-model.md` mô tả quan hệ giữa các bảng và vòng đời dữ liệu, rồi commit schema, compose và ADR lên repo. | 02/10/2026 | 02/10/2026 | Repo nội bộ của nhóm |
+| 6 | Mình review schema với nhóm và sửa lại khóa ngoại, index sau góp ý. Mình viết thêm `docs/data-model.md` mô tả quan hệ giữa các bảng và vòng đời dữ liệu, rồi commit schema, compose và ADR lên [repo TINA](https://github.com/poor-frog/TINA). | 02/10/2026 | 02/10/2026 | [Repo TINA](https://github.com/poor-frog/TINA) |
 
 ### Kết quả đạt được tuần 3:
 
