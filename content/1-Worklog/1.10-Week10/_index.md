@@ -29,3 +29,9 @@ pre: " <b> 1.10. </b> "
 * Updated the report flow model in the architecture docs, refreshed the follow-up view and handled missing behavior capability.
 * Collaborated on reviewing the team's mail PRs (shared SMTP/Resend config, branded follow-up emails with artifact links).
 * Improved the workflow of merging multiple branches with `main`, resolving conflicts and running regression checks before merging.
+
+### Additional learning this week:
+
+- Reviewed Amazon SES, SMTP/Resend, SPF/DKIM and how to monitor bounces/complaints.
+- Explored the Google Calendar API, OAuth consent and creating follow-up events from action items.
+- Did the EventBridge Scheduler, SNS and Step Functions labs to sketch an automated email flow.

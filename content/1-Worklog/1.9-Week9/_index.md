@@ -30,3 +30,9 @@ pre: " <b> 1.9. </b> "
 * Restored and stabilized CI: PR #9/#10, Python/TTS test dependencies, speaker mapping, and subscribe/speaker/transcript event tests.
 * Expanded the governed voice assistant with clarification handling, owner-reviewed drafts, scoped actions, deterministic calculations, and spoken source navigation.
 * Learned the project's PR/review workflow and how to protect secrets (Dotenvx, never commit the private key).
+
+### Additional learning this week:
+
+- Reviewed Amazon Neptune, OpenSearch vector search and Bedrock Knowledge Bases to compare with the current Knowledge graph.
+- Explored LiveKit agents, wake-word detection and patterns for grounding answers in sources.
+- Did the EventBridge, Step Functions and DynamoDB labs to understand event flows for the assistant.

@@ -29,3 +29,9 @@ pre: " <b> 1.11. </b> "
 * Rà soát các phương án tối ưu chi phí theo proposal: tắt dịch vụ ngoài giờ, Fargate Spot cho task cuộc họp, VPC endpoint cho S3/ECR và cảnh báo AWS Budgets.
 * Kiểm tra bảo mật cơ bản với WAF và IAM task role tối thiểu quyền; đối chiếu cấu hình production với kiến trúc đã thiết kế.
 * Nắm rõ hơn quy trình đánh giá điểm nghẽn, kiểm thử hồi quy và cập nhật tài liệu kiến trúc cho dự án.
+
+### Học thêm trong tuần:
+
+- Ôn AWS CodePipeline, CodeBuild, ECR lifecycle policy và cách tổ chức workflow nhiều môi trường.
+- Tìm hiểu WAF managed rules, IAM least privilege, Secrets Manager/KMS và AWS Budgets.
+- Đọc thêm về Fargate Spot, VPC endpoint và các mô hình tối ưu chi phí cho workload theo giờ.

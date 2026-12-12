@@ -29,3 +29,9 @@ pre: " <b> 1.11. </b> "
 * Reviewed cost optimization options from the proposal: stopping services outside working hours, Fargate Spot for meeting tasks, VPC endpoints for S3/ECR and AWS Budgets alerts.
 * Performed basic security checks with WAF and least-privilege IAM task roles; cross-checked the production setup against the designed architecture.
 * Gained a clearer process for bottleneck evaluation, regression testing and keeping architecture documentation in sync with the project.
+
+### Additional learning this week:
+
+- Reviewed AWS CodePipeline, CodeBuild, ECR lifecycle policies and how to organize multi-environment workflows.
+- Explored WAF managed rules, IAM least privilege, Secrets Manager/KMS and AWS Budgets.
+- Read more about Fargate Spot, VPC endpoints and cost-optimization patterns for hourly workloads.

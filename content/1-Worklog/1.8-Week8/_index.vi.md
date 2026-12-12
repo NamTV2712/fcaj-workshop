@@ -31,3 +31,9 @@ pre: " <b> 1.8. </b> "
 - Tối ưu trải nghiệm người dùng trên giao diện cuộc họp, bao gồm Transcript Viewer, Meeting Recap và các thành phần điều khiển.
 - Cải thiện độ ổn định của hệ thống CI và các bài kiểm thử tự động cho backend, speech processing và frontend.
 - Tích hợp các thay đổi chính về Live Translation và ASR Refinement vào nhánh `main`; phần cấu hình Translation Model riêng vẫn đang chờ tích hợp.
+
+### Học thêm trong tuần:
+
+- Ôn Amazon Transcribe streaming, custom vocabulary và cách xử lý audio 16 kHz cho STT.
+- Tìm hiểu Chrome Extension Manifest V3, Web Audio API và cách đồng bộ trạng thái giữa web với extension.
+- Đọc thêm về WebSocket scaling, Redis/Valkey pub/sub và cách đo độ trễ end-to-end.

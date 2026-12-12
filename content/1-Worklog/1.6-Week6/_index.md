@@ -13,11 +13,11 @@ After having summaries, I wanted users to ask about a meeting instead of only re
 
 | Day | What I did | Started | Done | Notes |
 | --- | --- | --- | --- | --- |
-| 2 | I chunked transcripts by speaker turn while keeping `speaker`, `start_ms` and `end_ms` metadata. I chose a local embedding model (sentence-transformers) to control cost and privacy, and noted how to handle overly long chunks and sentences cut mid-turn. | 19/10/2026 | 19/10/2026 | [Sentence Transformers](https://www.sbert.net/) |
-| 3 | I built a vector index with FAISS/Chroma for each meeting and wrote an `/ask` endpoint that accepts `meeting_id` and a question, returning an answer with a citation list. I tested five sample questions and checked whether citations pointed to the right segments. | 20/10/2026 | 20/10/2026 | [FAISS](https://faiss.ai/) |
-| 4 | I created 20 evaluation questions from five transcripts, split into direct, reasoning and out-of-scope questions. I measured retrieval recall@3 and manually judged answer correctness, recording cases where retrieval picked the wrong context. | 21/10/2026 | 21/10/2026 | Internal evaluation dataset |
-| 5 | I added a similarity threshold and an "insufficient evidence" response when support was weak. I tested out-of-scope and ambiguous questions, recorded results and proposed chunking/embedding improvements. | 22/10/2026 | 22/10/2026 | [TINA repository](https://github.com/poor-frog/TINA) |
-| 6 | I wrote `docs/ask-tina.md` describing the RAG architecture, citation format and evaluation results. After committing the endpoint, index and evaluation set, I sketched a knowledge-graph direction for Week 9. | 23/10/2026 | 23/10/2026 | [TINA repository](https://github.com/poor-frog/TINA) |
+| 2 | - I chunked transcripts by speaker turn while keeping `speaker`, `start_ms` and `end_ms` metadata. <br> - I chose a local embedding model (sentence-transformers) to control cost and privacy. <br> - I noted how to handle overly long chunks and sentences cut mid-turn. | 19/10/2026 | 19/10/2026 | [Docs](https://www.sbert.net/) |
+| 3 | - I built a vector index with FAISS/Chroma for each meeting. <br> - I wrote an `/ask` endpoint that accepts `meeting_id` and a question, returning an answer with a citation list. <br> - I tested five sample questions and checked whether citations pointed to the right segments. | 20/10/2026 | 20/10/2026 | [Docs](https://faiss.ai/) |
+| 4 | - I created 20 evaluation questions from five transcripts, split into direct, reasoning and out-of-scope questions. <br> - I measured retrieval recall@3 and manually judged answer correctness. <br> - I recorded cases where retrieval picked the wrong context. | 21/10/2026 | 21/10/2026 | Internal evaluation dataset |
+| 5 | - I added a similarity threshold and an "insufficient evidence" response when support was weak. <br> - I tested out-of-scope and ambiguous questions. <br> - I recorded results and proposed chunking/embedding improvements. | 22/10/2026 | 22/10/2026 | [GitHub](https://github.com/poor-frog/TINA) |
+| 6 | - I wrote `docs/ask-tina.md` describing the RAG architecture, citation format and evaluation results. <br> - I committed the endpoint, index and evaluation set. <br> - I sketched a knowledge-graph direction for Week 9. | 23/10/2026 | 23/10/2026 | [GitHub](https://github.com/poor-frog/TINA) |
 
 ### Week 6 Achievements:
 

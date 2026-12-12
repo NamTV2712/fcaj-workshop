@@ -13,11 +13,11 @@ Sau tuần 1, mình biết dữ liệu transcript trông như thế nào nhưng 
 
 | Ngày | Việc đã làm | Bắt đầu | Xong | Ghi chú |
 | --- | --- | --- | --- | --- |
-| 2 | Mình cài `faster-whisper` trong WSL2 và chuẩn bị 3 clip tiếng Việt ngắn (10–30 giây) từ dữ liệu tự tạo. Mình chạy thử model `small` và `medium`, đo thời gian xử lý trên CPU rồi ghi lại dung lượng model và RAM tiêu thụ. | 21/09/2026 | 21/09/2026 | [faster-whisper](https://github.com/SYSTRAN/faster-whisper) |
-| 3 | Mình nghe lại từng clip và đánh giá WER thủ công, chú ý nhất đến dấu tiếng Việt, từ chuyên ngành và tên riêng. Sau đó mình so sánh chunk 5s, 10s và 30s về độ trễ, độ mượt và số segment bị cắt giữa câu; phần nhiễu và người nói chồng nhau mình ghi riêng vì chưa xử lý được. | 22/09/2026 | 22/09/2026 | [OpenAI Whisper](https://github.com/openai/whisper) |
-| 4 | Mình viết endpoint FastAPI `/transcribe` nhận file audio và trả về `text`, `segments`, `language`. Endpoint giới hạn upload 10 MB, chỉ nhận WAV/MP3, và mình thêm các nhánh lỗi cho file im lặng hoặc quá ngắn. | 23/09/2026 | 23/09/2026 | [FastAPI](https://fastapi.tiangolo.com/) |
-| 5 | Mình tạo bucket S3 lab và một IAM Role chỉ được đọc/ghi trong prefix `audio-samples/`. Mình upload 3 clip, gọi endpoint với file tải từ S3 và đo thời gian phản hồi; cuối ngày ghi lại chi phí ước tính cho STT và lưu trữ audio. | 24/09/2026 | 24/09/2026 | [Amazon S3](https://docs.aws.amazon.com/AmazonS3/latest/userguide/) |
-| 6 | Mình tổng hợp `docs/stt-benchmark.md` gồm WER, latency và cấu hình chunk đề xuất. Sau khi dọn bucket/IAM Role thử nghiệm và kiểm tra Billing, mình phác ra pipeline audio chunk → STT → segment → database để chuẩn bị cho tuần 3. | 25/09/2026 | 25/09/2026 | [AWS Billing](https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/) |
+| 2 | - Cài `faster-whisper` trong WSL2, chuẩn bị 3 clip tiếng Việt ngắn (10–30 giây) từ dữ liệu tự tạo. <br> - Chạy thử model `small` và `medium`, đo thời gian xử lý trên CPU. <br> - Ghi lại dung lượng model và RAM tiêu thụ. | 21/09/2026 | 21/09/2026 | [GitHub](https://github.com/SYSTRAN/faster-whisper) |
+| 3 | - Nghe lại từng clip, đánh giá WER thủ công, chú ý dấu tiếng Việt, từ chuyên ngành và tên riêng. <br> - So sánh chunk 5s, 10s, 30s về độ trễ, độ mượt và số segment bị cắt giữa câu. <br> - Ghi riêng phần nhiễu và người nói chồng nhau vì chưa xử lý được. | 22/09/2026 | 22/09/2026 | [GitHub](https://github.com/openai/whisper) |
+| 4 | - Viết endpoint FastAPI `/transcribe` nhận file audio, trả về `text`, `segments`, `language`. <br> - Giới hạn upload 10 MB, chỉ nhận WAV/MP3. <br> - Thêm nhánh lỗi cho file im lặng hoặc quá ngắn. | 23/09/2026 | 23/09/2026 | [Docs](https://fastapi.tiangolo.com/) |
+| 5 | - Tạo bucket S3 lab và IAM Role chỉ được đọc/ghi trong prefix `audio-samples/`. <br> - Upload 3 clip, gọi endpoint với file tải từ S3 và đo thời gian phản hồi. <br> - Ghi lại chi phí ước tính cho STT và lưu trữ audio. | 24/09/2026 | 24/09/2026 | [Docs](https://docs.aws.amazon.com/AmazonS3/latest/userguide/) |
+| 6 | - Tổng hợp `docs/stt-benchmark.md` gồm WER, latency và cấu hình chunk đề xuất. <br> - Dọn bucket/IAM Role thử nghiệm và kiểm tra Billing. <br> - Phác pipeline audio chunk → STT → segment → database cho tuần 3. | 25/09/2026 | 25/09/2026 | [Docs](https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/) |
 
 ### Kết quả đạt được tuần 2:
 

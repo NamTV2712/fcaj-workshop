@@ -31,3 +31,9 @@ pre: " <b> 1.8. </b> "
 - Improved the user experience on meeting screens, including the Transcript Viewer, Meeting Recap, and meeting control components.
 - Improved the stability of the CI system and the automated tests for the backend, speech processing, and frontend.
 - Integrated the main Live Translation and ASR Refinement changes into the `main` branch; the separate Translation Model configuration is still pending integration.
+
+### Additional learning this week:
+
+- Reviewed Amazon Transcribe streaming, custom vocabulary and 16 kHz audio handling for STT.
+- Explored Chrome Extension Manifest V3, the Web Audio API and state synchronization between the web app and the extension.
+- Read more about WebSocket scaling, Redis/Valkey pub/sub and end-to-end latency measurement.

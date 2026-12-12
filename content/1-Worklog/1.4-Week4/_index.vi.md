@@ -13,11 +13,11 @@ Tuần này mình chuyển từ xử lý file sang luồng gần thời gian th�
 
 | Ngày | Việc đã làm | Bắt đầu | Xong | Ghi chú |
 | --- | --- | --- | --- | --- |
-| 2 | Mình thiết kế giao thức WebSocket gồm `start`, `audio_chunk`, `end`, `ack` và `error`, thêm `session_id`, `sequence` và timestamp vào từng message. Mình viết một tài liệu ngắn để client và server dùng chung, tránh mỗi bên hiểu một kiểu. | 05/10/2026 | 05/10/2026 | [FastAPI WebSockets](https://fastapi.tiangolo.com/advanced/websockets/) |
-| 3 | Mình cài endpoint `/ws/audio` trong FastAPI, buffer audio theo session và gọi STT stub. Server trả partial transcript trong lúc nhận chunk, final transcript khi kết thúc, và mình xử lý thêm trường hợp client ngắt kết nối giữa chừng. | 06/10/2026 | 06/10/2026 | [Starlette WebSockets](https://www.starlette.io/websockets/) |
-| 4 | Mình viết client Python gửi file WAV theo chunk 100 ms và mô phỏng 2 người nói. Mình đo latency p50/p95 từ lúc gửi chunk đến khi nhận partial transcript, rồi thêm timeout, giới hạn buffer và cơ chế backpressure. | 07/10/2026 | 07/10/2026 | [Python asyncio](https://docs.python.org/3/library/asyncio.html) |
-| 5 | Mình thêm structured logging dạng JSON, endpoint `/healthz` và vài metric đơn giản: số chunk, số segment, độ trễ. Mình chạy thử 3 client đồng thời, ghi lại các lỗi mất chunk/mất thứ tự rồi sửa và chạy lại bài test tải. | 08/10/2026 | 08/10/2026 | [Python logging](https://docs.python.org/3/library/logging.html) |
-| 6 | Mình viết `docs/realtime.md` mô tả giao thức, kiến trúc buffer và kết quả đo latency. Sau khi commit code, test client và báo cáo, mình ghi ra vài hướng tối ưu để tuần 5 thử tiếp. | 09/10/2026 | 09/10/2026 | [Repo TINA](https://github.com/poor-frog/TINA) |
+| 2 | - Thiết kế giao thức WebSocket gồm `start`, `audio_chunk`, `end`, `ack` và `error`. <br> - Thêm `session_id`, `sequence` và timestamp vào từng message. <br> - Viết tài liệu ngắn để client và server dùng chung, tránh mỗi bên hiểu một kiểu. | 05/10/2026 | 05/10/2026 | [Docs](https://fastapi.tiangolo.com/advanced/websockets/) |
+| 3 | - Cài endpoint `/ws/audio` trong FastAPI, buffer audio theo session và gọi STT stub. <br> - Trả partial transcript trong lúc nhận chunk, final transcript khi kết thúc. <br> - Xử lý trường hợp client ngắt kết nối giữa chừng. | 06/10/2026 | 06/10/2026 | [Docs](https://www.starlette.io/websockets/) |
+| 4 | - Viết client Python gửi file WAV theo chunk 100 ms và mô phỏng 2 người nói. <br> - Đo latency p50/p95 từ lúc gửi chunk đến khi nhận partial transcript. <br> - Thêm timeout, giới hạn buffer và cơ chế backpressure. | 07/10/2026 | 07/10/2026 | [Docs](https://docs.python.org/3/library/asyncio.html) |
+| 5 | - Thêm structured logging dạng JSON, endpoint `/healthz` và metric số chunk/số segment/độ trễ. <br> - Chạy thử 3 client đồng thời, ghi lại lỗi mất chunk hoặc mất thứ tự. <br> - Sửa lỗi và chạy lại bài test tải. | 08/10/2026 | 08/10/2026 | [Docs](https://docs.python.org/3/library/logging.html) |
+| 6 | - Viết `docs/realtime.md` mô tả giao thức, kiến trúc buffer và kết quả đo latency. <br> - Commit code, test client và báo cáo. <br> - Ghi ra vài hướng tối ưu để tuần 5 thử tiếp. | 09/10/2026 | 09/10/2026 | [GitHub](https://github.com/poor-frog/TINA) |
 
 ### Kết quả đạt được tuần 4:
 

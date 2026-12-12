@@ -29,3 +29,9 @@ pre: " <b> 1.10. </b> "
 * Cập nhật mô hình luồng báo cáo trong tài liệu kiến trúc, làm mới follow-up view và xử lý trường hợp thiếu behavior capability.
 * Phối hợp review các PR về mail của team (SMTP/Resend dùng chung, email follow-up có thương hiệu và artifact link).
 * Thành thạo hơn quy trình merge nhiều nhánh với `main`, xử lý xung đột và kiểm tra hồi quy trước khi merge.
+
+### Học thêm trong tuần:
+
+- Ôn Amazon SES, SMTP/Resend, SPF/DKIM và cách theo dõi bounce/complaint.
+- Tìm hiểu Google Calendar API, OAuth consent và cách tạo sự kiện follow-up từ action item.
+- Làm lab EventBridge Scheduler, SNS và Step Functions để hình dung luồng gửi mail tự động.

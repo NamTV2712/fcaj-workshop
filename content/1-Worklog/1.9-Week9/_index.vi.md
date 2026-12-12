@@ -30,3 +30,9 @@ pre: " <b> 1.9. </b> "
 * Khôi phục và ổn định CI: PR #9/#10, Python/TTS test dependencies, speaker mapping, subscribe/speaker/transcript event tests.
 * Mở rộng governed voice assistant với clarification, owner-reviewed drafts, scoped actions, deterministic calculations và spoken source navigation.
 * Nắm được quy trình PR/review của dự án và cách bảo vệ khóa bí mật (Dotenvx, không commit private key).
+
+### Học thêm trong tuần:
+
+- Ôn Amazon Neptune, OpenSearch vector search và Bedrock Knowledge Bases để so sánh với Knowledge graph hiện tại.
+- Tìm hiểu LiveKit agents, wake-word detection và các pattern grounding câu trả lời theo nguồn.
+- Làm lab EventBridge, Step Functions và DynamoDB để hiểu thêm luồng sự kiện cho trợ lý.
