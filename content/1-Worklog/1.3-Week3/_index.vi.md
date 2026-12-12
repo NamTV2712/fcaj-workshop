@@ -7,23 +7,28 @@ pre: " <b> 1.3. </b> "
 ---
 ### Mục tiêu tuần 3:
 
-Tuần này mình muốn kiểm chứng một giả định khá quan trọng: bot có thể tham gia cuộc họp bằng Playwright không, và nếu được thì giới hạn nằm ở đâu. Song song, mình cần chốt schema dữ liệu v1 để lưu meeting, người tham gia, transcript và notes. Mình cũng đặt mục tiêu chạy được stack local bằng Docker Compose và viết ADR để cả nhóm cùng hiểu hướng đi.
+- Kiểm chứng khả năng bot tham gia cuộc họp và xác định giới hạn kỹ thuật của Playwright.
+- Thiết kế schema dữ liệu v1 cho meeting, participant, transcript và notes.
+- Chạy được stack local gồm web API và PostgreSQL bằng Docker Compose.
+- Viết ADR cho hướng bot để cả nhóm cùng thống nhất.
 
-### Những việc mình đã làm trong tuần:
+### Các công việc cần triển khai trong tuần này:
 
-| Ngày | Việc đã làm | Bắt đầu | Xong | Ghi chú |
+| Ngày | Công việc | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu |
 | --- | --- | --- | --- | --- |
-| 2 | - Dựng trang mock meeting bằng HTML để thử bot. <br> - Viết script Playwright headless mở trang, đọc danh sách người tham gia/chat và ghi lại sự kiện join/leave. <br> - Xác nhận Playwright không lấy trực tiếp được audio của tab; ghi lại ba hướng thay thế: virtual audio device, bot riêng hoặc meeting API. | 28/09/2026 | 28/09/2026 | [Docs](https://playwright.dev/python/) |
-| 3 | - Thiết kế schema v1 gồm `meetings`, `participants`, `transcript_segments` và `notes`. <br> - Viết migration SQL, tạo khóa ngoại và index theo `meeting_id` + `start_ms`. <br> - Test với PostgreSQL local và dữ liệu transcript mẫu. | 29/09/2026 | 29/09/2026 | [Docs](https://www.postgresql.org/docs/) |
+| 2 | - Dựng trang mock meeting bằng HTML để thử nghiệm bot. <br> - Viết script Playwright headless mở trang, đọc danh sách người tham gia và chat, ghi lại sự kiện join/leave. <br> - Xác định Playwright không lấy trực tiếp audio của tab; ghi lại các phương án: virtual audio device, bot riêng hoặc meeting API. | 28/09/2026 | 28/09/2026 | [Docs](https://playwright.dev/python/) |
+| 3 | - Thiết kế schema v1: `meetings`, `participants`, `transcript_segments`, `notes`. <br> - Viết migration SQL, tạo khóa ngoại và index theo `meeting_id` + `start_ms`. <br> - Test schema với PostgreSQL local và dữ liệu transcript mẫu. | 29/09/2026 | 29/09/2026 | [Docs](https://www.postgresql.org/docs/) |
 | 4 | - Viết Dockerfile cho FastAPI và `docker-compose.yml` gồm `web` + `postgres`. <br> - Thêm healthcheck, volume và biến môi trường mẫu. <br> - Viết script import transcript JSON vào database và chạy thử end-to-end. | 30/09/2026 | 30/09/2026 | [Docs](https://docs.docker.com/compose/) |
-| 5 | - Viết ADR-001 so sánh ba hướng bot: Playwright + virtual audio, meeting bot SDK/API và thu audio riêng. <br> - Chọn hướng cho MVP, ghi rõ rủi ro về điều khoản sử dụng, độ ổn định và chi phí. <br> - Review ADR với mentor. | 01/10/2026 | 01/10/2026 | [Docs](https://adr.github.io/) |
-| 6 | - Review schema với nhóm, sửa khóa ngoại và index sau góp ý. <br> - Viết `docs/data-model.md` mô tả quan hệ giữa các bảng và vòng đời dữ liệu. <br> - Commit schema, compose và ADR lên [repo TINA](https://github.com/poor-frog/TINA). | 02/10/2026 | 02/10/2026 | [GitHub](https://github.com/poor-frog/TINA) |
+| 5 | - Viết ADR-001: so sánh Playwright + virtual audio, meeting bot SDK/API và hướng thu audio riêng. <br> - Chọn hướng MVP, ghi rõ rủi ro về điều khoản sử dụng, độ ổn định và chi phí. <br> - Review ADR với mentor. | 01/10/2026 | 01/10/2026 | [Docs](https://adr.github.io/) |
+| 6 | - Review schema với nhóm, sửa khóa ngoại và index sau góp ý. <br> - Viết `docs/data-model.md` mô tả quan hệ giữa các bảng và vòng đời dữ liệu. <br> - Commit schema, compose và ADR lên repo. | 02/10/2026 | 02/10/2026 | [Repo TINA](https://github.com/poor-frog/TINA) |
 
 ### Kết quả đạt được tuần 3:
 
-Kết quả rõ nhất là mình hiểu Playwright chỉ giải quyết được phần điều khiển trình duyệt, không phải phần thu audio. Điều này giúp nhóm không mất thêm thời gian đi sai hướng. Schema v1 chạy được trên PostgreSQL với dữ liệu mẫu, và stack `web + postgres` đã ổn định sau vài lần sửa healthcheck.
-
-ADR-001 là thứ mình phải viết kỹ nhất trong tuần, vì nó ảnh hưởng đến toàn bộ kiến trúc sau này. Mình vẫn chưa chắc hướng bot sẽ ổn định trong môi trường thật, nên trong ADR mình ghi rõ các rủi ro thay vì kết luận quá sớm. Việc tổ chức migration và index cũng giúp mình chuẩn bị cho dữ liệu lớn hơn ở các tuần sau.
+- Hiểu rõ giới hạn của Playwright khi thu audio và các hướng thay thế.
+- Có schema v1 chạy được trên PostgreSQL với dữ liệu mẫu.
+- Stack local `web + postgres` chạy ổn định và import được transcript.
+- ADR-001 giúp nhóm thống nhất hướng bot cho MVP.
+- Biết cách tổ chức migration và index để chuẩn bị cho dữ liệu lớn hơn.
 
 ### Sản phẩm bàn giao cho TINA:
 
@@ -34,4 +39,6 @@ ADR-001 là thứ mình phải viết kỹ nhất trong tuần, vì nó ảnh h�
 
 ### Học thêm trong tuần:
 
-Mình làm hai lab **Hosting a Static Website with Amazon S3** và **Creating a Database with Amazon RDS**, sau đó thêm **Optimizing Compute Costs with Amazon Lightsail** và **Automating Application Scaling with Amazon EC2 Auto Scaling**. Ngoài ra mình ôn lại WSL 2 + Ubuntu, các lệnh Linux cơ bản và cách Docker quản lý image/container/volume, vì tuần này phải dùng gần như mỗi ngày.
+- Lab **Hosting a Static Website with Amazon S3** và **Creating a Database with Amazon RDS**.
+- Lab **Optimizing Compute Costs with Amazon Lightsail** và **Automating Application Scaling with Amazon EC2 Auto Scaling**.
+- Ôn WSL 2 + Ubuntu, lệnh Linux cơ bản và Docker image/container/volume.

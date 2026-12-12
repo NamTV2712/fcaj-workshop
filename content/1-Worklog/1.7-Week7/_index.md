@@ -7,23 +7,28 @@ pre: " <b> 1.7. </b> "
 ---
 ### Week 7 Objectives:
 
-This week I stepped back from feature code to look at TINA as a system. I wanted to finalize the AWS architecture, document the main flows and estimate costs for two usage scenarios. I also needed to create a CloudFormation skeleton, a minimal CI workflow, and prepare the baseline for U4 – Retained Meeting Experience.
+- Finalize the AWS architecture for TINA and document the main flows.
+- Estimate costs for two usage scenarios.
+- Create a CloudFormation skeleton and CI for the lab infrastructure.
+- Prepare the baseline and design for U4 – Retained Meeting Experience.
 
-### What I worked on this week:
+### Tasks to be carried out this week:
 
-| Day | What I did | Started | Done | Notes |
+| Day | Task | Start Date | Completion Date | Reference Material |
 | --- | --- | --- | --- | --- |
-| 2 | - I drew the AWS architecture: CloudFront + WAF → ALB → ECS Fargate for `web`, `bot` and `agent`; behind them RDS PostgreSQL, ElastiCache Valkey, S3, Bedrock and SES. <br> - I added VPC endpoints for S3/ECR and documented the REST/WebSocket/audio flows. <br> - I reviewed the diagram with the team to confirm the MVP components. | 26/10/2026 | 26/10/2026 | [Docs](https://aws.amazon.com/architecture/) |
-| 3 | - I estimated costs with the AWS Pricing Calculator for two scenarios: a 2-hour/day demo and an 8-hour/day workload. <br> - I identified the main cost drivers: Fargate, NAT Gateway, Bedrock and storage. <br> - I recorded assumptions about meeting count, duration and user count. | 27/10/2026 | 27/10/2026 | [Docs](https://calculator.aws/) |
-| 4 | - I wrote the CloudFormation skeleton `infra/lab/foundation.yaml` with S3, ECR and IAM Roles for the tasks. <br> - I created a GitHub Actions CI workflow running lint, pytest and docker build, with no production deploy. <br> - I validated the template and cleaned up lab resources. | 28/10/2026 | 28/10/2026 | [Docs](https://docs.aws.amazon.com/cloudformation/) |
-| 5 | - I created the U4 workspace on branch `feature/u4-retained-meeting`, synced `main` and recorded the baseline commit. <br> - I installed dependencies, ran backend/extension checks and logged baseline issues. <br> - I read the U4 acceptance criteria and identified dependencies on U1/U2/U3/U5. | 29/10/2026 | 29/10/2026 | [GitHub](https://github.com/poor-frog/TINA) |
-| 6 | - I designed the history/detail/export/delete/receipt/navigation flows and loading/error states. <br> - I defined NFRs for access control, pagination, retention, reliability, accessibility and performance. <br> - I wrote `docs/u4-design.md` and reviewed it with my mentor before confirming the plan. | 30/10/2026 | 30/10/2026 | [GitHub](https://github.com/poor-frog/TINA) |
+| 2 | - Draw the AWS architecture: CloudFront + WAF → ALB → ECS Fargate for `web`, `bot` and `agent`; RDS PostgreSQL, ElastiCache Valkey, S3, Bedrock and SES. <br> - Add VPC endpoints for S3/ECR and document the REST/WebSocket/audio flows. <br> - Review the diagram with the team and confirm the MVP components. | 26/10/2026 | 26/10/2026 | [Docs](https://aws.amazon.com/architecture/) |
+| 3 | - Estimate costs with the AWS Pricing Calculator for two scenarios: a 2-hour/day demo and an 8-hour/day workload. <br> - Identify the main cost drivers: Fargate, NAT Gateway, Bedrock and storage. <br> - Record assumptions about meeting count, duration and user count. | 27/10/2026 | 27/10/2026 | [Docs](https://calculator.aws/) |
+| 4 | - Write the CloudFormation skeleton `infra/lab/foundation.yaml` with S3, ECR and IAM Roles for the tasks. <br> - Create a GitHub Actions CI workflow running lint, pytest and docker build; do not deploy to production. <br> - Validate the template and clean up lab resources. | 28/10/2026 | 28/10/2026 | [Docs](https://docs.aws.amazon.com/cloudformation/) |
+| 5 | - Create the U4 workspace on branch `feature/u4-retained-meeting`, sync `main` and record the baseline commit. <br> - Install dependencies, run backend/extension checks and log baseline issues. <br> - Read U4 acceptance criteria and identify dependencies on U1/U2/U3/U5. | 29/10/2026 | 29/10/2026 | [TINA repo](https://github.com/poor-frog/TINA) |
+| 6 | - Design the history/detail/export/delete/receipt/navigation flows and loading/error states. <br> - Define NFRs: access control, pagination, retention, reliability, accessibility and performance. <br> - Write `docs/u4-design.md`, review it with the mentor and confirm the implementation plan. | 30/10/2026 | 30/10/2026 | [TINA repo](https://github.com/poor-frog/TINA) |
 
 ### Week 7 Achievements:
 
-The team now has a unified v1.0 AWS architecture that follows the proposal and is clear enough to start building. I also have a cost model for two scenarios and know which components dominate spending, so optimization later has a target. The CloudFormation skeleton and basic CI give everyone a shared starting point instead of each person building their own setup.
-
-U4 took more time than expected because I had to reread old code and establish the baseline. I recorded the commit, environment and existing issues, and wrote a design document with acceptance criteria, flows and NFRs. The implementation plan is confirmed, but I know it will still change once coding starts.
+- Have a unified v1.0 AWS architecture for TINA that follows the proposal.
+- Have a cost model for two scenarios and know which components dominate spending.
+- Have a basic CloudFormation skeleton and CI workflow for the whole team.
+- Have a clear U4 baseline covering the commit, environment and existing issues.
+- Have a U4 design document with acceptance criteria, flows and NFRs.
 
 ### Deliverables for TINA:
 
@@ -34,4 +39,6 @@ U4 took more time than expected because I had to reread old code and establish t
 
 ### Additional learning this week:
 
-I reviewed SQS, SNS, EventBridge, retries and DLQs for event processing. I also revisited CloudFormation, ECS/Fargate, RDS/ElastiCache, CloudFront/WAF, SES and Route 53 because they appeared in the architecture diagram. At the end of the week I read more about architecture design, NFRs and the technical document review process.
+- Review SQS, SNS, EventBridge, retries and DLQs for event processing.
+- Review CloudFormation, ECS/Fargate, RDS/ElastiCache, CloudFront/WAF, SES and Route 53.
+- Review architecture design, NFRs and the technical document review process.

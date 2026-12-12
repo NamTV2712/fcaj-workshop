@@ -7,23 +7,28 @@ pre: " <b> 1.6. </b> "
 ---
 ### Week 6 Objectives:
 
-After having summaries, I wanted users to ask about a meeting instead of only reading a generated recap. This week I built **Ask TINA** with RAG over transcripts, returning answers with timestamp citations so they can be verified. I also needed to measure retrieval quality and handle insufficient evidence, so the model would not make up an answer.
+- Build **Ask TINA** with RAG over transcript data.
+- Return answers with timestamp citations so users can verify them.
+- Evaluate retrieval quality and behavior when evidence is insufficient.
+- Propose a knowledge-graph direction for a later phase.
 
-### What I worked on this week:
+### Tasks to be carried out this week:
 
-| Day | What I did | Started | Done | Notes |
+| Day | Task | Start Date | Completion Date | Reference Material |
 | --- | --- | --- | --- | --- |
-| 2 | - I chunked transcripts by speaker turn while keeping `speaker`, `start_ms` and `end_ms` metadata. <br> - I chose a local embedding model (sentence-transformers) to control cost and privacy. <br> - I noted how to handle overly long chunks and sentences cut mid-turn. | 19/10/2026 | 19/10/2026 | [Docs](https://www.sbert.net/) |
-| 3 | - I built a vector index with FAISS/Chroma for each meeting. <br> - I wrote an `/ask` endpoint that accepts `meeting_id` and a question, returning an answer with a citation list. <br> - I tested five sample questions and checked whether citations pointed to the right segments. | 20/10/2026 | 20/10/2026 | [Docs](https://faiss.ai/) |
-| 4 | - I created 20 evaluation questions from five transcripts, split into direct, reasoning and out-of-scope questions. <br> - I measured retrieval recall@3 and manually judged answer correctness. <br> - I recorded cases where retrieval picked the wrong context. | 21/10/2026 | 21/10/2026 | Internal evaluation dataset |
-| 5 | - I added a similarity threshold and an "insufficient evidence" response when support was weak. <br> - I tested out-of-scope and ambiguous questions. <br> - I recorded results and proposed chunking/embedding improvements. | 22/10/2026 | 22/10/2026 | [GitHub](https://github.com/poor-frog/TINA) |
-| 6 | - I wrote `docs/ask-tina.md` describing the RAG architecture, citation format and evaluation results. <br> - I committed the endpoint, index and evaluation set. <br> - I sketched a knowledge-graph direction for Week 9. | 23/10/2026 | 23/10/2026 | [GitHub](https://github.com/poor-frog/TINA) |
+| 2 | - Chunk transcripts by speaker turn while keeping `speaker`, `start_ms` and `end_ms` metadata. <br> - Choose a local embedding model (sentence-transformers) to control cost and privacy. <br> - Note how to handle overly long chunks and sentences cut mid-turn. | 19/10/2026 | 19/10/2026 | [Docs](https://www.sbert.net/) |
+| 3 | - Build a vector index with FAISS/Chroma for each meeting. <br> - Write an `/ask` endpoint that accepts `meeting_id` and a question, returning an answer with a citation list. <br> - Test with five sample questions and verify that citations point to the correct segments. | 20/10/2026 | 20/10/2026 | [Docs](https://faiss.ai/) |
+| 4 | - Create 20 evaluation questions from five transcripts, split into direct, reasoning and out-of-scope questions. <br> - Measure retrieval recall@3 and manually judge answer correctness. <br> - Record cases where retrieval picked the wrong context. | 21/10/2026 | 21/10/2026 | Internal evaluation dataset |
+| 5 | - Add a similarity threshold and an "insufficient evidence" response when support is weak. <br> - Test out-of-scope and ambiguous questions. <br> - Record results and propose chunking/embedding improvements. | 22/10/2026 | 22/10/2026 | [TINA repo](https://github.com/poor-frog/TINA) |
+| 6 | - Write `docs/ask-tina.md` describing the RAG architecture, citation format and evaluation results. <br> - Commit the endpoint, index and evaluation set. <br> - Propose a knowledge-graph direction for Week 9. | 23/10/2026 | 23/10/2026 | [TINA repo](https://github.com/poor-frog/TINA) |
 
 ### Week 6 Achievements:
 
-Ask TINA answers questions from each meeting's transcript with timestamp citations, so users can jump back to the exact passage. Retrieval quality was better than I expected on direct questions, but clearly weaker when the answer required reasoning across several turns. recall@3 showed where chunking lost context.
-
-The part I was most happy with was the "insufficient evidence" behavior: when similarity is low, the system says it could not find support instead of guessing. The documentation and evaluation set also lay a foundation for the Week 9 knowledge graph, although a few ambiguous questions still do not work well.
+- Have an Ask TINA prototype that answers questions from each meeting's transcript.
+- Answers include timestamp citations so users can verify the source.
+- Understand retrieval quality through recall@3 and the cases that retrieve the wrong context.
+- Have safe behavior when evidence is insufficient instead of hallucinating an answer.
+- Have documentation and an evaluation set that lay the foundation for the Week 9 knowledge graph.
 
 ### Deliverables for TINA:
 
@@ -34,4 +39,6 @@ The part I was most happy with was the "insufficient evidence" behavior: when si
 
 ### Additional learning this week:
 
-I reviewed Amazon FSx, Data Lakes on S3 and DynamoDB, and compared them with RDS for meeting data. I also looked at Savings Plans/Reserved Instances, right-sizing, and cost tracking with Budgets/Cost Explorer. The AWS Glue, Amazon Athena, monolith migration, microservices and data refactoring labs gave me more context for handling larger data later.
+- Review Amazon FSx, Data Lakes on S3 and DynamoDB; compare them with RDS for meeting data.
+- Review Savings Plans/Reserved Instances, right-sizing and cost tracking with Budgets/Cost Explorer.
+- AWS Glue, Amazon Athena, monolith migration, microservices and data refactoring labs.
