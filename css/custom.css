@@ -1,0 +1,29 @@
+/* Inline code: show as normal text, without the copy button */
+:not(pre) > code {
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  white-space: normal;
+}
+
+:not(pre) > code + .copy-to-clipboard {
+  display: none;
+}
+
+/* Keep fenced code blocks as code */
+pre code {
+  color: #f5f5f5;
+  background: inherit;
+  border: 0;
+}
+
+pre .copy-to-clipboard {
+  background-color: #5b616b;
+}
+
+pre .copy-to-clipboard:hover {
+  background-color: #454a52;
+}
