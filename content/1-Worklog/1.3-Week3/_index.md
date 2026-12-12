@@ -7,65 +7,38 @@ pre: " <b> 1.3. </b> "
 ---
 ### Week 3 Objectives:
 
-* Continue practicing and reinforcing AWS service knowledge through labs.
-* Define the idea, scope and implementation direction for the project.
-* Study technologies and environments supporting project development such as Apache Airflow, WSL, Linux and Docker.
-* Catch up on practical knowledge of Cloud, Agentic AI and AI-driven software development through the AWS Cloud & AI Day 2026 event.
+- Validate whether a bot can join a meeting and identify Playwright's technical limits.
+- Design the v1 data schema for meetings, participants, transcripts and notes.
+- Run a local stack with the web API and PostgreSQL via Docker Compose.
+- Write an ADR for the bot approach so the team shares the same direction.
 
 ### Tasks to be carried out this week:
 
-| Day | Task                                                                                                                                                                                                                                                                                                                                                                      | Start Date | Completion Date | Reference Material                                                            |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------- | --------------- | ----------------------------------------------------------------------------- |
-| 2   | - Complete the **Hosting a Static Website with Amazon S3** lab. <br> - Practice configuring Amazon S3 to host and deploy static websites. <br> - Complete the **Creating a Database with Amazon Relational Database Service (Amazon RDS)** lab. <br> - Practice creating and configuring databases on Amazon RDS. | 28/09/2026 | 28/09/2026      | [cloudjourney.awsstudygroup.com](https://cloudjourney.awsstudygroup.com/)      |
-| 3   | - Attend the **AWS Cloud & AI Day 2026: HCMC Watch Party** at AWS Office HCM. <br> - Follow sessions on **Cloud, Agentic AI, AI-Native Software Development, AI Security and AI Coding**. <br> - Join networking and knowledge exchange with the AWS Builders community. | 29/09/2026 | 29/09/2026      | AWS Cloud & AI Day 2026 / AWS Study Group |
-| 4   | - Brainstorm project ideas and analyze problems to solve. <br> - Discuss and finalize the project topic. <br> - Define the project's **problem statement, objectives, scope, boundary and limitations**. <br> - Build the proposal and initial implementation direction. <br> - Study the overview of **Apache Airflow**, its architecture and key components for the project. | 30/09/2026 | 30/09/2026      | [www.facebook.com/aivietnam.edu.vn](https://www.facebook.com/aivietnam.edu.vn) |
-| 5   | - Study **WSL 1 and WSL 2**, their architecture, differences and use cases. <br> - Install and configure **WSL 2 with Ubuntu** on Windows. <br> - Learn and practice basic Linux commands in the Ubuntu environment. <br> - Study Docker concepts such as Image, Container, Dockerfile and Volume. <br> - Practice building images, creating and managing Docker containers. | 01/10/2026 | 01/10/2026      | Microsoft WSL Documentation / Docker Documentation / Ubuntu Documentation     |
-| 6   | - Complete the **Optimizing Compute Costs with Amazon Lightsail** lab. <br> - Learn how to deploy and optimize compute costs with Amazon Lightsail. <br> - Complete the **Automating Application Scaling with Amazon EC2 Auto Scaling** lab. <br> - Learn and practice automatically scaling EC2 resources in or out with Auto Scaling. | 02/10/2026 | 02/10/2026      | [cloudjourney.awsstudygroup.com](https://cloudjourney.awsstudygroup.com/)      |
+| Day | Task | Start Date | Completion Date | Reference Material |
+| --- | --- | --- | --- | --- |
+| 2 | - Build an HTML mock meeting page for bot experiments. <br> - Write a headless Playwright script that opens the page, reads the participant list and chat, and records join/leave events. <br> - Confirm Playwright cannot directly capture tab audio; note the alternatives: virtual audio device, a dedicated bot or a meeting API. | 28/09/2026 | 28/09/2026 | [Playwright](https://playwright.dev/python/) |
+| 3 | - Design schema v1: `meetings`, `participants`, `transcript_segments`, `notes`. <br> - Write the SQL migration, create foreign keys and an index on `meeting_id` + `start_ms`. <br> - Test the schema with local PostgreSQL and sample transcript data. | 29/09/2026 | 29/09/2026 | [PostgreSQL Documentation](https://www.postgresql.org/docs/) |
+| 4 | - Write a Dockerfile for FastAPI and a `docker-compose.yml` with `web` + `postgres`. <br> - Add health checks, volumes and sample environment variables. <br> - Write a script to import transcript JSON into the database and run an end-to-end test. | 30/09/2026 | 30/09/2026 | [Docker Compose](https://docs.docker.com/compose/) |
+| 5 | - Write ADR-001: compare Playwright + virtual audio, a meeting bot SDK/API and a separate audio capture path. <br> - Choose the MVP direction and record risks around terms of service, reliability and cost. <br> - Review the ADR with the mentor. | 01/10/2026 | 01/10/2026 | [Architecture Decision Records](https://adr.github.io/) |
+| 6 | - Review the schema with the team and adjust foreign keys and indexes based on feedback. <br> - Write `docs/data-model.md` describing table relationships and the data lifecycle. <br> - Commit the schema, Compose file and ADR to the repository. | 02/10/2026 | 02/10/2026 | Team internal repository |
 
 ### Week 3 Achievements:
 
-* Completed AWS labs related to:
+- Clearly understand Playwright's limitations for audio capture and the alternatives.
+- Have a v1 schema running on PostgreSQL with sample data.
+- The local `web + postgres` stack runs reliably and imports transcripts.
+- ADR-001 aligns the team on the bot direction for the MVP.
+- Learned how to organize migrations and indexes for larger data volumes.
 
-  * Amazon S3.
-  * Amazon RDS.
-  * Amazon Lightsail.
-  * Amazon EC2 Auto Scaling.
-* Understood and practiced how to:
+### Deliverables for TINA:
 
-  * Host static websites on Amazon S3.
-  * Create and configure databases on Amazon RDS.
-  * Deploy resources with Amazon Lightsail and understand compute cost optimization.
-  * Use Amazon EC2 Auto Scaling to automatically adjust resources to application demand.
-* Attended **AWS Cloud & AI Day 2026: HCMC Watch Party** and caught up on:
+- `db/migrations/001_init.sql`: v1 schema and indexes.
+- `docker-compose.yml`, `Dockerfile`: local environment for the web API and PostgreSQL.
+- `docs/adr/ADR-001-meeting-bot.md`: bot direction and risks.
+- `bot/playwright_spike.py`: bot experiment script on the mock meeting page.
 
-  * Agentic AI.
-  * AI-Native Software Development.
-  * AI-driven Software Development Lifecycle.
-  * AI Security.
-  * AI Coding and MCP Server.
-  * Applying AI in software development and operations.
-* Gained more practical perspectives on applying AI Agents and AI to the software development process, from coding and security to deployment and troubleshooting.
-* Completed project brainstorming and topic selection:
+### Additional learning this week:
 
-  * Defined the problem to solve.
-  * Defined project objectives.
-  * Defined the implementation scope.
-  * Defined boundary and limitations.
-  * Built the proposal and initial implementation direction.
-* Gained an overview of Apache Airflow and its basic components:
-
-  * DAG.
-  * Task.
-  * Scheduler.
-  * Executor.
-  * Workflow orchestration.
-* Understood the differences between **WSL 1 and WSL 2** and successfully installed the **WSL 2 with Ubuntu** environment.
-* Reinforced Linux knowledge and practiced basic operations in the Ubuntu environment.
-* Grasped basic Docker concepts:
-
-  * Image.
-  * Container.
-  * Dockerfile.
-  * Volume.
-  * Building and running containers.
-* Set up a development environment using **Windows + WSL 2 + Ubuntu + Docker** for project implementation.
+- **Hosting a Static Website with Amazon S3** and **Creating a Database with Amazon RDS** labs.
+- **Optimizing Compute Costs with Amazon Lightsail** and **Automating Application Scaling with Amazon EC2 Auto Scaling** labs.
+- Review WSL 2 + Ubuntu, basic Linux commands and Docker images/containers/volumes.

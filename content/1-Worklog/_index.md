@@ -6,23 +6,23 @@ chapter: false
 pre: " <b> 1. </b> "
 ---
 
-This worklog covers the First Cloud AI Journey (FCAJ) internship period from **14 September 2026** to **14 December 2026**. I recorded my objectives, daily tasks, and weekly outcomes — starting from AWS fundamentals and hands-on labs to designing and building **TINA – an AI meeting assistant on AWS**.
+This worklog covers the First Cloud AI Journey (FCAJ) internship period from **14 September 2026** to **14 December 2026**. I recorded my objectives, daily tasks, and weekly outcomes — from problem discovery and technical spikes to designing and building **TINA – an AI meeting assistant on AWS**.
 
 ### Weekly entries
 
-**Week 1:** [Getting familiar with AWS and basic AWS services](1.1-week1/)
+**Week 1:** [Problem discovery, transcript standards and the first TINA prototype](1.1-week1/)
 
-**Week 2:** [FCAJ onboarding, AWS/Deep Learning/NLP refresh and AWS labs](1.2-week2/)
+**Week 2:** [Vietnamese STT benchmark, the `/transcribe` API and S3 audio samples](1.2-week2/)
 
-**Week 3:** [AWS practice, defining the project idea and exploring Airflow/WSL/Docker](1.3-week3/)
+**Week 3:** [Playwright bot spike, data schema v1 and Docker Compose](1.3-week3/)
 
-**Week 4:** [Linux/WSL, Docker, CI/CD and practicing EC2, Lambda, CloudWatch, Route 53](1.4-week4/)
+**Week 4:** [Real-time WebSocket transcript pipeline and latency measurement](1.4-week4/)
 
-**Week 5:** [IAM, security, Infrastructure as Code, VPC and AWS storage/backup](1.5-week5/)
+**Week 5:** [Meeting summaries with Amazon Bedrock and prompt evaluation](1.5-week5/)
 
-**Week 6:** [Data storage (FSx, Data Lakes, DynamoDB), cost optimization and microservices](1.6-week6/)
+**Week 6:** [Ask TINA with RAG, citations and retrieval evaluation](1.6-week6/)
 
-**Week 7:** [Message queues/events, AWS architecture design and U4 preparation](1.7-week7/)
+**Week 7:** [AWS architecture, cost model, CI skeleton and U4 baseline](1.7-week7/)
 
 **Week 8:** [Live VI-to-EN translation, ASR improvements and CI stabilization for TINA](1.8-week8/)
 

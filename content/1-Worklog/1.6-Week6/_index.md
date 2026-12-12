@@ -5,28 +5,40 @@ weight: 6
 chapter: false
 pre: " <b> 1.6. </b> "
 ---
+### Week 6 Objectives:
 
-### Week 6 Objectives
-
-- Explore AWS storage and data management services, including Amazon FSx, Data Lakes, and Amazon DynamoDB.
-- Learn cost optimization methods, suitable resource selection, and AWS usage cost monitoring.
-- Become familiar with AWS Glue, Amazon Athena, and the migration of monolithic applications.
-- Explore microservices, automated application releases, and improvements to data structures and workflows.
+- Build **Ask TINA** with RAG over transcript data.
+- Return answers with timestamp citations so users can verify them.
+- Evaluate retrieval quality and behavior when evidence is insufficient.
+- Propose a knowledge-graph direction for a later phase.
 
 ### Tasks to be carried out this week:
 
 | Day | Task | Start Date | Completion Date | Reference Material |
 | --- | --- | --- | --- | --- |
-| 2 | - Learn how to set up Windows file storage with Amazon FSx and explore its suitable use cases. <br> - Explore how to build a Data Lake on AWS to centralize data from different sources for storage and analytics. <br> - Study advanced Amazon DynamoDB architectures, data organization, and design choices based on application requirements. | 19/10/2026 | 19/10/2026 | [https://cloudjourney.awsstudygroup.com/](https://cloudjourney.awsstudygroup.com/) |
-| 3 | - Explore Savings Plans, Reserved Instances, and Reserved DB Instances, comparing their purposes for reducing AWS costs. <br> - Learn how to right-size EC2 instances based on resource requirements and avoid overprovisioning or insufficient capacity. <br> - Explore AWS cost visualization to monitor spending, identify notable costs, and support budget management. | 20/10/2026 | 20/10/2026 | [https://cloudjourney.awsstudygroup.com/](https://cloudjourney.awsstudygroup.com/) |
-| 4 | - Learn how AWS Glue and Amazon Athena can be used to prepare, query, and analyze AWS cost and usage data. <br> - Explore how data and queries can be used to obtain insights for cost monitoring. <br> - Study monolithic application migration, from assessing the existing system to identifying components that may need to be transitioned. | 21/10/2026 | 21/10/2026 | [https://cloudjourney.awsstudygroup.com/](https://cloudjourney.awsstudygroup.com/) |
-| 5 | - Learn how to build a microservice and divide an application into components with separate responsibilities. <br> - Explore how microservices interact to support application functions while allowing components to be developed and maintained independently. <br> - Learn about automated application releases, from introducing changes into the deployment process to updating software versions. | 22/10/2026 | 22/10/2026 | [https://cloudjourney.awsstudygroup.com/](https://cloudjourney.awsstudygroup.com/) |
-| 6 | - Explore data refactoring to improve how information is organized, stored, and processed within a system. <br> - Examine ways to improve workflows by reducing unnecessary steps and making processing more efficient. <br> - Understand how refactoring supports system maintenance, upgrades, and scalability as requirements change. | 23/10/2026 | 23/10/2026 | [https://cloudjourney.awsstudygroup.com/](https://cloudjourney.awsstudygroup.com/) |
+| 2 | - Chunk transcripts by speaker turn while keeping `speaker`, `start_ms` and `end_ms` metadata. <br> - Choose a local embedding model (sentence-transformers) to control cost and privacy. <br> - Note how to handle overly long chunks and sentences cut mid-turn. | 19/10/2026 | 19/10/2026 | [Sentence Transformers](https://www.sbert.net/) |
+| 3 | - Build a vector index with FAISS/Chroma for each meeting. <br> - Write an `/ask` endpoint that accepts `meeting_id` and a question, returning an answer with a citation list. <br> - Test with five sample questions and verify that citations point to the correct segments. | 20/10/2026 | 20/10/2026 | [FAISS](https://faiss.ai/) |
+| 4 | - Create 20 evaluation questions from five transcripts, split into direct, reasoning and out-of-scope questions. <br> - Measure retrieval recall@3 and manually judge answer correctness. <br> - Record cases where retrieval picked the wrong context. | 21/10/2026 | 21/10/2026 | Internal evaluation dataset |
+| 5 | - Add a similarity threshold and an "insufficient evidence" response when support is weak. <br> - Test out-of-scope and ambiguous questions. <br> - Record results and propose chunking/embedding improvements. | 22/10/2026 | 22/10/2026 | Team internal repository |
+| 6 | - Write `docs/ask-tina.md` describing the RAG architecture, citation format and evaluation results. <br> - Commit the endpoint, index and evaluation set. <br> - Propose a knowledge-graph direction for Week 9. | 23/10/2026 | 23/10/2026 | Team internal repository |
 
 ### Week 6 Achievements:
 
-- Gained a better understanding of Amazon FSx, Data Lakes, and Amazon DynamoDB, along with data management options on AWS.
-- Learned about AWS cost optimization, EC2 right-sizing, and cost monitoring.
-- Became familiar with AWS Glue, Amazon Athena, and the key concepts involved in monolithic application migration.
-- Improved understanding of microservices architecture and automated application release processes.
-- Understood how data and workflow refactoring can improve system maintenance, development, and scalability.
+- Have an Ask TINA prototype that answers questions from each meeting's transcript.
+- Answers include timestamp citations so users can verify the source.
+- Understand retrieval quality through recall@3 and the cases that retrieve the wrong context.
+- Have safe behavior when evidence is insufficient instead of hallucinating an answer.
+- Have documentation and an evaluation set that lay the foundation for the Week 9 knowledge graph.
+
+### Deliverables for TINA:
+
+- `api/ask.py`: the `/ask` endpoint with citations.
+- `rag/index.py`: chunking, embedding and vector indexing.
+- `eval/ask_cases.json`: 20 evaluation questions and reference answers.
+- `docs/ask-tina.md`: architecture, citation format and retrieval report.
+
+### Additional learning this week:
+
+- Review Amazon FSx, Data Lakes on S3 and DynamoDB; compare them with RDS for meeting data.
+- Review Savings Plans/Reserved Instances, right-sizing and cost tracking with Budgets/Cost Explorer.
+- AWS Glue, Amazon Athena, monolith migration, microservices and data refactoring labs.

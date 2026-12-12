@@ -5,28 +5,40 @@ weight: 6
 chapter: false
 pre: " <b> 1.6. </b> "
 ---
+### Mục tiêu tuần 6:
 
-### Mục tiêu tuần 6
-
-- Tìm hiểu các giải pháp lưu trữ và quản lý dữ liệu trên AWS, bao gồm Amazon FSx, Data Lakes và Amazon DynamoDB.
-- Học các phương pháp tối ưu chi phí, lựa chọn tài nguyên phù hợp và theo dõi chi phí sử dụng AWS.
-- Làm quen với AWS Glue, Amazon Athena và quá trình di chuyển ứng dụng nguyên khối.
-- Tìm hiểu kiến trúc microservices, tự động phát hành ứng dụng và cải thiện cấu trúc dữ liệu, quy trình làm việc.
+- Xây **Ask TINA** với RAG trên dữ liệu transcript.
+- Trả lời kèm citation theo timestamp để người dùng kiểm chứng.
+- Đánh giá retrieval và hành vi khi không đủ bằng chứng.
+- Đề xuất hướng knowledge graph cho giai đoạn sau.
 
 ### Các công việc cần triển khai trong tuần này:
 
 | Thứ | Công việc | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu |
 | --- | --- | --- | --- | --- |
-| 2 | - Tìm hiểu cách thiết lập lưu trữ file Windows bằng Amazon FSx và khám phá các trường hợp sử dụng phù hợp. <br> - Khám phá cách xây dựng Data Lake trên AWS để tập trung dữ liệu từ nhiều nguồn khác nhau cho lưu trữ và phân tích. <br> - Nghiên cứu các kiến trúc nâng cao của Amazon DynamoDB, tổ chức dữ liệu và lựa chọn thiết kế dựa trên yêu cầu của ứng dụng. | 19/10/2026 | 19/10/2026 | [https://cloudjourney.awsstudygroup.com/](https://cloudjourney.awsstudygroup.com/) |
-| 3 | - Khám phá Savings Plans, Reserved Instances và Reserved DB Instances, so sánh mục đích của chúng trong việc giảm chi phí AWS. <br> - Học cách điều chỉnh kích thước EC2 dựa trên yêu cầu tài nguyên và tránh cung cấp quá nhiều hoặc không đủ dung lượng. <br> - Khám phá trực quan hóa chi phí AWS để theo dõi chi tiêu, xác định chi phí đáng chú ý và hỗ trợ quản lý ngân sách. | 20/10/2026 | 20/10/2026 | [https://cloudjourney.awsstudygroup.com/](https://cloudjourney.awsstudygroup.com/) |
-| 4 | - Học cách AWS Glue và Amazon Athena có thể được sử dụng để chuẩn bị, truy vấn và phân tích dữ liệu chi phí và sử dụng của AWS. <br> - Khám phá cách dữ liệu và truy vấn có thể được sử dụng để thu được thông tin chi tiết cho việc theo dõi chi phí. <br> - Nghiên cứu di chuyển ứng dụng nguyên khối, từ đánh giá hệ thống hiện tại đến xác định các thành phần có thể cần chuyển đổi. | 21/10/2026 | 21/10/2026 | [https://cloudjourney.awsstudygroup.com/](https://cloudjourney.awsstudygroup.com/) |
-| 5 | - Học cách xây dựng một microservice và chia ứng dụng thành các thành phần có trách nhiệm riêng biệt. <br> - Khám phá cách các microservice tương tác để hỗ trợ chức năng ứng dụng trong khi cho phép các thành phần được phát triển và duy trì độc lập. <br> - Học về việc phát hành ứng dụng tự động, từ việc đưa các thay đổi vào quy trình triển khai đến cập nhật phiên bản phần mềm. | 22/10/2026 | 22/10/2026 | [https://cloudjourney.awsstudygroup.com/](https://cloudjourney.awsstudygroup.com/) |
-| 6 | - Khám phá tái cấu trúc dữ liệu để cải thiện cách thông tin được tổ chức, lưu trữ và xử lý trong hệ thống. <br> - Xem xét các cách cải thiện quy trình làm việc bằng cách giảm bớt các bước không cần thiết và làm cho xử lý hiệu quả hơn. <br> - Hiểu cách tái cấu trúc hỗ trợ bảo trì hệ thống, nâng cấp và khả năng mở rộng khi yêu cầu thay đổi. | 23/10/2026 | 23/10/2026 | [https://cloudjourney.awsstudygroup.com/](https://cloudjourney.awsstudygroup.com/) |
+| 2 | - Chunk transcript theo speaker turn, giữ metadata `speaker`, `start_ms`, `end_ms`. <br> - Chọn embedding model local (sentence-transformers) để kiểm soát chi phí và quyền riêng tư. <br> - Ghi chú cách xử lý chunk quá dài và câu bị cắt giữa lượt nói. | 19/10/2026 | 19/10/2026 | [Sentence Transformers](https://www.sbert.net/) |
+| 3 | - Xây index vector bằng FAISS/Chroma cho từng cuộc họp. <br> - Viết endpoint `/ask` nhận `meeting_id` và câu hỏi, trả answer kèm danh sách citation. <br> - Test với 5 câu hỏi mẫu và kiểm tra citation có trỏ đúng segment không. | 20/10/2026 | 20/10/2026 | [FAISS](https://faiss.ai/) |
+| 4 | - Tạo 20 câu hỏi eval từ 5 transcript, chia thành câu hỏi trực tiếp, suy luận và ngoài phạm vi. <br> - Đo recall@3 của retrieval và đánh giá độ đúng của câu trả lời thủ công. <br> - Ghi lại các trường hợp retrieval lấy sai ngữ cảnh. | 21/10/2026 | 21/10/2026 | Bộ dữ liệu eval nội bộ |
+| 5 | - Thêm ngưỡng similarity và phản hồi "không đủ dữ liệu" khi bằng chứng yếu. <br> - Test câu hỏi ngoài phạm vi và câu hỏi mơ hồ. <br> - Ghi lại kết quả và đề xuất cải thiện chunking/embedding. | 22/10/2026 | 22/10/2026 | Repo nội bộ của nhóm |
+| 6 | - Viết `docs/ask-tina.md` mô tả kiến trúc RAG, định dạng citation và kết quả eval. <br> - Commit endpoint, index và bộ eval. <br> - Đề xuất hướng knowledge graph cho tuần 9. | 23/10/2026 | 23/10/2026 | Repo nội bộ của nhóm |
 
 ### Kết quả đạt được tuần 6:
 
-- Nắm được kiến thức tốt hơn về Amazon FSx, Data Lakes và Amazon DynamoDB, cùng các tùy chọn quản lý dữ liệu trên AWS.
-- Học về tối ưu chi phí AWS, điều chỉnh kích thước EC2 và theo dõi chi phí.
-- Làm quen với AWS Glue, Amazon Athena và các khái niệm chính liên quan đến việc di chuyển ứng dụng nguyên khối.
-- Hiểu rõ hơn về kiến trúc microservices và quy trình phát hành ứng dụng tự động.
-- Hiểu cách tái cấu trúc dữ liệu và quy trình làm việc có thể cải thiện bảo trì hệ thống, phát triển và khả năng mở rộng.
+- Có prototype Ask TINA trả lời câu hỏi dựa trên transcript của từng cuộc họp.
+- Câu trả lời có citation timestamp, giúp người dùng kiểm chứng nguồn.
+- Biết chất lượng retrieval qua recall@3 và các trường hợp lấy sai ngữ cảnh.
+- Có hành vi an toàn khi không đủ bằng chứng thay vì bịa câu trả lời.
+- Có tài liệu và bộ eval làm nền cho knowledge graph ở tuần 9.
+
+### Sản phẩm bàn giao cho TINA:
+
+- `api/ask.py`: endpoint `/ask` với citation.
+- `rag/index.py`: chunking, embedding và vector index.
+- `eval/ask_cases.json`: 20 câu hỏi eval và đáp án tham chiếu.
+- `docs/ask-tina.md`: kiến trúc, định dạng citation và báo cáo retrieval.
+
+### Học thêm trong tuần:
+
+- Ôn Amazon FSx, Data Lake trên S3 và DynamoDB; so sánh với RDS cho dữ liệu cuộc họp.
+- Ôn Savings Plans/Reserved Instances, right-sizing và theo dõi chi phí bằng Budgets/Cost Explorer.
+- Lab AWS Glue, Amazon Athena, migration monolith, microservices và data refactoring.

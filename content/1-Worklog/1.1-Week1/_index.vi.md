@@ -7,29 +7,38 @@ pre: " <b> 1.1. </b> "
 ---
 ### Mục tiêu tuần 1:
 
-* Hoàn tất quá trình đăng ký và làm quen với môi trường AWS.
-* Nắm được các quy chế, thể lệ và yêu cầu của chương trình.
-* Ôn tập lại kiến thức nền tảng về Transformer, Machine Learning và các thuật toán phổ biến.
-* Tìm hiểu các kiến thức AWS cơ bản và Generative AI trên AWS.
-* Củng cố kiến thức về Explainable AI, A/B Testing, RAG và FastAPI.
+- Xác định rõ vấn đề ghi chú cuộc họp và phạm vi khảo sát ban đầu cho TINA.
+- Chuẩn hóa định dạng transcript đầu vào để cả nhóm dùng chung.
+- Xây dựng công cụ phân tích transcript đầu tiên và đo các chỉ số cơ bản.
+- Thiết lập repo, quy ước làm việc và kế hoạch 11 tuần.
 
 ### Các công việc cần triển khai trong tuần này:
 
-| Ngày | Công việc                                                                                                                                                                                                                                                                                                                                                                                                           | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu                                                                                                                                                       |
-| ----- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------- | ------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 2     | - Đăng ký và thiết lập tài khoản AWS. <br> - Hoàn thành các bài Lab theo yêu cầu để nhận **$100 AWS Credit**. <br> - Đọc và tìm hiểu đầy đủ các **quy chế, thể lệ và yêu cầu của chương trình**. | 14/09/2026       | 14/09/2026         | [us-west-1.console.aws.amazon.com](https://us-west-1.console.aws.amazon.com/)                                                                                            |
-| 3     | Ôn tập kiến trúc **Transformer**, tìm hiểu **GPT, BERT, các cơ chế Attention và Positional Encoding**. Đồng thời hoàn thành các module AWS cơ bản về **Introduction to AWS, Management Console, Generative AI với Kiro và AWS Optimization**.                                                                                                                                   | 15/09/2026       | 15/09/2026         | [www.facebook.com/aivietnam.edu.vn](https://www.facebook.com/aivietnam.edu.vn)<br />[ap-southeast-2.signin.aws.amazon.com](https://ap-southeast-2.signin.aws.amazon.com/) |
-| 4     | Ôn tập các thuật toán Machine Learning cơ bản, tập trung vào **Regression, Classification, KNN, K-Means, Naive Bayes và các mô hình Boosting**.                                                                                                                                                                                                                                                     | 16/09/2026       | 16/09/2026         | [www.facebook.com/aivietnam.edu.vn](https://www.facebook.com/aivietnam.edu.vn)                                                                                           |
-| 5     | Tiếp tục ôn tập các thuật toán Machine Learning và Data Mining như **Decision Tree, Random Forest, SVM, PCA, DBSCAN, Isolation Forest và ARIMA**.                                                                                                                                                                                                                                                      | 17/09/2026       | 17/09/2026         | [www.facebook.com/aivietnam.edu.vn](https://www.facebook.com/aivietnam.edu.vn)                                                                                           |
-| 6     | - Tìm hiểu và ôn tập **SHAP (SHapley Additive exPlanations)** để giải thích kết quả của mô hình Machine Learning. <br> - Ôn tập **A/B Testing** và cách đánh giá kết quả thử nghiệm. <br> - Ôn tập kiến trúc và quy trình hoạt động của **Retrieval-Augmented Generation (RAG)**. <br> - Ôn tập **FastAPI** và cách xây dựng API phục vụ các ứng dụng AI/ML. | 18/09/2026       | 18/09/2026         | [www.facebook.com/aivietnam.edu.vn](https://www.facebook.com/aivietnam.edu.vn)                                                                                           |
+| Ngày | Công việc | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu |
+| --- | --- | --- | --- | --- |
+| 2 | - Phỏng vấn nhanh 5 người (sinh viên, giảng viên, thành viên nhóm) về thói quen ghi chú cuộc họp. <br> - Tổng hợp 3 pain point chính: bỏ sót action item, khó tìm lại nội dung đã trao đổi, mất thời gian viết biên bản. <br> - Viết problem statement và persona ban đầu cho TINA. | 14/09/2026 | 14/09/2026 | Ghi chú phỏng vấn nội bộ |
+| 3 | - Khảo sát định dạng transcript của Google Meet, Zoom và Jitsi. <br> - Tạo 3 file JSON mẫu với các trường `speaker`, `start`, `end`, `text`. <br> - Viết JSON Schema `schema/transcript.schema.json` để thống nhất dữ liệu đầu vào. | 15/09/2026 | 15/09/2026 | [JSON Schema](https://json-schema.org/) |
+| 4 | - Viết `tools/parse_transcript.py`: đọc JSON, tính thời lượng nói theo người, đếm từ và phát hiện câu hỏi/action item bằng regex. <br> - Thêm unit test cho các trường hợp thiếu timestamp và câu tiếng Việt có dấu. | 16/09/2026 | 16/09/2026 | [Python Documentation](https://docs.python.org/3/) |
+| 5 | - Chạy parser trên 3 transcript mẫu, vẽ biểu đồ speaking time và phân bố lượt nói. <br> - Ghi lại các false positive/false negative của regex khi phát hiện action item. <br> - Đề xuất hướng thay regex bằng mô hình phân loại ở giai đoạn sau. | 17/09/2026 | 17/09/2026 | [Matplotlib Documentation](https://matplotlib.org/) |
+| 6 | - Khởi tạo repo `tina-spike`, viết README, tạo issue board và quy ước commit. <br> - Viết `docs/discovery.md` tổng hợp problem statement, persona, phạm vi và kế hoạch 11 tuần. <br> - Review với mentor và chốt mục tiêu kỹ thuật cho tuần 2. | 18/09/2026 | 18/09/2026 | Repo nội bộ của nhóm |
 
 ### Kết quả đạt được tuần 1:
 
-* Hoàn tất thiết lập tài khoản AWS và các bài Lab cần thiết để nhận **100 AWS Credit**.
-* Nắm được các quy chế, yêu cầu và hướng dẫn làm việc của chương trình.
-* Củng cố kiến thức về **kiến trúc Transformer**, bao gồm GPT, BERT, cơ chế Attention và Positional Encoding.
-* Hoàn thành các nội dung AWS cơ bản, bao gồm **AWS Management Console, Generative AI với Kiro và AWS Optimization**.
-* Ôn tập các **thuật toán Machine Learning** chính, bao gồm hồi quy, phân loại, phân cụm, ensemble, giảm chiều dữ liệu, phát hiện bất thường và dự báo chuỗi thời gian.
-* Củng cố kiến thức về **SHAP** cho khả năng giải thích mô hình và ôn tập quy trình cơ bản của **A/B Testing**.
-* Ôn tập **kiến trúc RAG**, bao gồm xử lý tài liệu, embedding, vector database, retrieval và sinh câu trả lời bằng LLM.
-* Ôn tập **FastAPI** và cách dùng nó để xây dựng API tích hợp, triển khai các mô hình AI/ML.
+- Có problem statement và persona rõ ràng, bám sát nhu cầu ghi chú cuộc họp.
+- Thống nhất được JSON Schema transcript để các thành viên dùng chung.
+- Parser đầu tiên chạy được trên 3 transcript mẫu và tạo ra báo cáo speaking time.
+- Nhận diện được giới hạn của regex trong việc hiểu ngữ nghĩa câu họp.
+- Repo, issue board và kế hoạch 11 tuần đã sẵn sàng.
+
+### Sản phẩm bàn giao cho TINA:
+
+- `docs/discovery.md`: problem statement, persona, pain point và phạm vi MVP.
+- `schema/transcript.schema.json`: chuẩn dữ liệu transcript đầu vào.
+- `tools/parse_transcript.py`: công cụ phân tích speaking time và action item.
+- `reports/speaking_time.png`: biểu đồ minh họa kết quả trên dữ liệu mẫu.
+
+### Học thêm trong tuần:
+
+- Hoàn thành các module AWS cơ bản: Introduction to AWS, Management Console, Generative AI với Kiro và AWS Optimization.
+- Ôn Transformer/GPT/BERT, các thuật toán ML cổ điển, SHAP, A/B Testing, RAG và FastAPI.
+- Ghi chú các khái niệm có thể áp dụng cho TINA: attention cho ngữ cảnh hội thoại, RAG cho hỏi đáp và FastAPI cho backend.

@@ -7,26 +7,38 @@ pre: " <b> 1.5. </b> "
 ---
 ### Week 5 Objectives:
 
-* Study AWS resource access management, security, and operations automation.
-* Practice Infrastructure as Code, system management and application deployment.
-* Study VPC network connectivity, security monitoring, backup and data storage on AWS.
+- Integrate Amazon Bedrock to generate summaries, decisions and action items from transcripts.
+- Design a stable prompt and JSON schema for the output.
+- Build a small evaluation set and compare prompts/temperatures.
+- Add PII guardrails and a fallback when the model returns invalid JSON.
 
 ### Tasks to be carried out this week:
 
-| Day | Task                                                                                                                                                                                                                                                                                                           | Start Date | Completion Date | Reference Material                                                                |
-| --- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------- | --------------- | --------------------------------------------------------------------------------- |
-| 2   | - Practice EC2 access management with IAM combined with Tags; study AWS Systems Manager to manage services and automate tasks, and use Session Manager to access and manage sessions. <br /> - Study how to initialize and manage AWS infrastructure as code (Infrastructure as Code) with AWS CloudFormation. | 12/10/2026 | 12/10/2026      | [https://cloudjourney.awsstudygroup.com/](https://cloudjourney.awsstudygroup.com/) |
-| 3   | - Study and set up Single Sign-On (Amazon SSO) for AWS Organizations. <br /> - Practice limiting user permissions with IAM Permissions Boundaries and restricting IAM Role transfer with conditions in policy.                                                                                                 | 13/10/2026 | 13/10/2026      | [https://cloudjourney.awsstudygroup.com/](https://cloudjourney.awsstudygroup.com/) |
-| 4   | - Practice checking security standards and consolidating security findings with AWS Security Hub; study how to protect applications and APIs with AWS WAF. <br /> - Study and set up backup plans, manage resource backups with AWS Backup.                                                                    | 14/10/2026 | 14/10/2026      | [https://cloudjourney.awsstudygroup.com/](https://cloudjourney.awsstudygroup.com/) |
-| 5   | - Study and practice connecting VPCs with VPC Peering to support communication between private virtual networks. <br /> - Study AWS Transit Gateway to centrally manage connections between multiple VPCs and related networks.                                                                                | 15/10/2026 | 15/10/2026      | [https://cloudjourney.awsstudygroup.com/](https://cloudjourney.awsstudygroup.com/) |
-| 6   | - Practice deploying applications with Docker and using AWS CodePipeline to build automated application deployment pipelines. <br /> - Study AWS Storage Gateway – File Gateway to connect file storage environments with AWS, supporting storage and access to data on the cloud.                            | 16/10/2026 | 16/10/2026      | [https://cloudjourney.awsstudygroup.com/](https://cloudjourney.awsstudygroup.com/) |
+| Day | Task | Start Date | Completion Date | Reference Material |
+| --- | --- | --- | --- | --- |
+| 2 | - Read the Amazon Bedrock API, choose a suitable Claude model and create an IAM Role that only allows `bedrock:InvokeModel`. <br> - Write a Vietnamese prompt template with JSON output: `summary`, `decisions`, `action_items`, `owners`, `deadlines`. <br> - Define transcript length limits and how to handle overly long transcripts. | 12/10/2026 | 12/10/2026 | [Amazon Bedrock](https://docs.aws.amazon.com/bedrock/) |
+| 3 | - Implement the `summarize` service, call Bedrock with retry/timeout and validate the returned JSON. <br> - Log token usage and response time per request. <br> - Test with three sample transcripts and record JSON parsing errors and fixes. | 13/10/2026 | 13/10/2026 | [Bedrock InvokeModel](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_runtime_InvokeModel.html) |
+| 4 | - Build an evaluation set of 10 synthetic meetings with short transcripts. <br> - Define a four-criterion rubric: content coverage, decisions, action items and hallucination. <br> - Compare two prompts and two temperature levels, recording results in a table. | 14/10/2026 | 14/10/2026 | Internal evaluation dataset |
+| 5 | - Analyze the evaluation results, identify the best prompt and the cases where the model hallucinated. <br> - Add an email/phone redaction step before sending transcripts to Bedrock. <br> - Write a fallback prompt and handle invalid JSON. | 15/10/2026 | 15/10/2026 | [Amazon Comprehend PII](https://docs.aws.amazon.com/comprehend/latest/dg/how-pii.html) |
+| 6 | - Write `docs/summary-eval.md` summarizing the rubric, results and prompt decision. <br> - Commit the service, prompts and evaluation set. <br> - Propose improvement directions for Week 6. | 16/10/2026 | 16/10/2026 | Team internal repository |
 
 ### Week 5 Achievements:
 
-* Understood how to manage EC2 access with IAM and Tags, limit permissions with Permissions Boundaries and control IAM Role transfer with conditions.
-* Studied Single Sign-On with Amazon SSO and system management with AWS Systems Manager, Session Manager.
-* Understood Infrastructure as Code principles and how to use AWS CloudFormation to initialize and manage infrastructure.
-* Grasped the role of AWS Security Hub in security checks, AWS WAF in protecting applications/APIs and AWS Backup in backup management.
-* Understood how to connect VPCs with VPC Peering and manage centralized network connectivity with AWS Transit Gateway.
-* Practiced deploying applications with Docker, studied CI/CD processes and automated deployment with AWS CodePipeline.
-* Studied AWS Storage Gateway – File Gateway and how to integrate file storage with AWS Cloud.
+- Have a working meeting-summary service backed by Amazon Bedrock.
+- Understand token cost and the factors affecting summary quality.
+- Selected a better prompt/temperature based on a rubric rather than intuition.
+- Have PII redaction guardrails and a fallback for invalid model JSON.
+- Have an evaluation report to guide prompt improvements in later weeks.
+
+### Deliverables for TINA:
+
+- `api/summarize.py`: the Bedrock call and JSON validation service.
+- `prompts/summary_vi_v1.txt`, `prompts/summary_vi_v2.txt`: two prompt versions.
+- `eval/summary_cases.json`: 10 synthetic meetings and evaluation criteria.
+- `docs/summary-eval.md`: prompt/temperature comparison and failure cases.
+
+### Additional learning this week:
+
+- Review IAM + Tags, AWS Systems Manager and Session Manager; practice basic CloudFormation.
+- Review IAM Identity Center, Permissions Boundaries and IAM Role transfer conditions.
+- Security Hub, WAF, AWS Backup; VPC Peering, Transit Gateway; CodePipeline and Storage Gateway labs.

@@ -7,26 +7,38 @@ pre: " <b> 1.5. </b> "
 ---
 ### Mục tiêu tuần 5:
 
-* Tìm hiểu quản lý quyền truy cập, bảo mật và tự động hóa vận hành tài nguyên AWS.
-* Thực hành Infrastructure as Code, quản lý hệ thống và triển khai ứng dụng.
-* Tìm hiểu kết nối mạng VPC, giám sát bảo mật, sao lưu và lưu trữ dữ liệu trên AWS.
+- Tích hợp Amazon Bedrock để tạo summary, decisions và action items từ transcript.
+- Thiết kế prompt và schema JSON ổn định cho output.
+- Xây bộ eval nhỏ và so sánh prompt/temperature.
+- Thêm guardrail PII và fallback khi model trả JSON lỗi.
 
 ### Các công việc cần triển khai trong tuần này:
 
-| Thứ | Công việc                                                                                                                                                                                                                                                                                                                                                                             | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu                                                                 |
-| ---- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------- | ------------------ | --------------------------------------------------------------------------------- |
-| 2    | - Thực hành quản lý quyền truy cập EC2 bằng IAM kết hợp với Tags; tìm hiểu AWS Systems Manager để quản lý dịch vụ và tự động hóa tác vụ, đồng thời sử dụng Session Manager để truy cập và quản lý phiên làm việc.  - Tìm hiểu cách khởi tạo và quản lý hạ tầng AWS dưới dạng mã (Infrastructure as Code) bằng AWS CloudFormation. | 12/10/2026       | 12/10/2026         | [https://cloudjourney.awsstudygroup.com/](https://cloudjourney.awsstudygroup.com/) |
-| 3    | - Tìm hiểu và thiết lập đăng nhập một lần (Single Sign-On – Amazon SSO) cho AWS Organizations.  - Thực hành giới hạn quyền người dùng bằng IAM Permissions Boundaries và hạn chế việc chuyển giao IAM Role bằng các điều kiện trong policy.                                                                                                               | 13/10/2026       | 13/10/2026         | [https://cloudjourney.awsstudygroup.com/](https://cloudjourney.awsstudygroup.com/) |
-| 4    | - Thực hành kiểm tra các tiêu chuẩn bảo mật và tổng hợp phát hiện bảo mật bằng AWS Security Hub; tìm hiểu cách bảo vệ ứng dụng và API bằng AWS WAF.  - Tìm hiểu và thiết lập kế hoạch sao lưu, quản lý bản sao lưu tài nguyên bằng AWS Backup.                                                                                                  | 14/10/2026       | 14/10/2026         | [https://cloudjourney.awsstudygroup.com/](https://cloudjourney.awsstudygroup.com/) |
-| 5    | - Tìm hiểu và thực hành kết nối các VPC bằng VPC Peering để hỗ trợ giao tiếp giữa các mạng riêng ảo.  - Tìm hiểu AWS Transit Gateway để quản lý tập trung kết nối giữa nhiều VPC và các mạng liên quan.                                                                                                                                               | 15/10/2026       | 15/10/2026         | [https://cloudjourney.awsstudygroup.com/](https://cloudjourney.awsstudygroup.com/) |
-| 6    | - Thực hành triển khai ứng dụng bằng Docker và sử dụng AWS CodePipeline để xây dựng quy trình triển khai ứng dụng tự động.  - Tìm hiểu AWS Storage Gateway – File Gateway để kết nối môi trường lưu trữ file với AWS, hỗ trợ lưu trữ và truy cập dữ liệu trên cloud.                                                                          | 16/10/2026       | 16/10/2026         | [https://cloudjourney.awsstudygroup.com/](https://cloudjourney.awsstudygroup.com/) |
+| Thứ | Công việc | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu |
+| --- | --- | --- | --- | --- |
+| 2 | - Đọc API Amazon Bedrock, chọn model Claude phù hợp và tạo IAM Role chỉ cho phép `bedrock:InvokeModel`. <br> - Viết prompt template tiếng Việt với output JSON gồm `summary`, `decisions`, `action_items`, `owners`, `deadlines`. <br> - Ghi rõ giới hạn độ dài transcript và cách xử lý khi transcript quá dài. | 12/10/2026 | 12/10/2026 | [Amazon Bedrock](https://docs.aws.amazon.com/bedrock/) |
+| 3 | - Cài đặt service `summarize`, gọi Bedrock với retry/timeout và validate JSON trả về. <br> - Log token usage và thời gian phản hồi cho từng request. <br> - Test với 3 transcript mẫu, ghi lại lỗi parse JSON và cách khắc phục. | 13/10/2026 | 13/10/2026 | [Bedrock InvokeModel](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_runtime_InvokeModel.html) |
+| 4 | - Tạo bộ eval 10 cuộc họp giả lập với transcript ngắn. <br> - Định nghĩa rubric 4 tiêu chí: độ phủ nội dung, decisions, action items và hallucination. <br> - So sánh 2 prompt và 2 mức temperature, ghi kết quả vào bảng. | 14/10/2026 | 14/10/2026 | Bộ dữ liệu eval nội bộ |
+| 5 | - Phân tích kết quả eval, xác định prompt tốt nhất và các trường hợp model bịa thông tin. <br> - Thêm bước redact email/số điện thoại trước khi gửi transcript lên Bedrock. <br> - Viết fallback prompt và xử lý khi JSON không hợp lệ. | 15/10/2026 | 15/10/2026 | [Amazon Comprehend PII](https://docs.aws.amazon.com/comprehend/latest/dg/how-pii.html) |
+| 6 | - Viết `docs/summary-eval.md` tổng hợp rubric, kết quả và quyết định chọn prompt. <br> - Commit service, prompt và bộ eval. <br> - Đề xuất hướng cải thiện cho tuần 6. | 16/10/2026 | 16/10/2026 | Repo nội bộ của nhóm |
 
 ### Kết quả đạt được tuần 5:
 
-* Hiểu cách quản lý quyền truy cập EC2 bằng IAM và Tags, giới hạn quyền với Permissions Boundaries và kiểm soát việc chuyển giao IAM Role bằng điều kiện.
-* Tìm hiểu cơ chế đăng nhập một lần với Amazon SSO và quản lý hệ thống bằng AWS Systems Manager, Session Manager.
-* Hiểu nguyên lý Infrastructure as Code và cách sử dụng AWS CloudFormation để khởi tạo, quản lý hạ tầng.
-* Nắm được vai trò của AWS Security Hub trong kiểm tra bảo mật, AWS WAF trong bảo vệ ứng dụng/API và AWS Backup trong quản lý sao lưu.
-* Hiểu cách kết nối các VPC bằng VPC Peering và quản lý kết nối mạng tập trung bằng AWS Transit Gateway.
-* Thực hành triển khai ứng dụng bằng Docker, tìm hiểu quy trình CI/CD và tự động hóa triển khai với AWS CodePipeline.
-* Tìm hiểu AWS Storage Gateway – File Gateway và cách tích hợp lưu trữ file với AWS Cloud.
+- Có service tóm tắt cuộc họp chạy được với Amazon Bedrock.
+- Hiểu chi phí token và các yếu tố ảnh hưởng đến chất lượng summary.
+- Chọn được prompt/temperature tốt hơn dựa trên rubric thay vì cảm tính.
+- Có guardrail redact PII và fallback khi model trả JSON lỗi.
+- Có báo cáo eval làm cơ sở để cải thiện prompt ở các tuần sau.
+
+### Sản phẩm bàn giao cho TINA:
+
+- `api/summarize.py`: service gọi Bedrock và validate JSON.
+- `prompts/summary_vi_v1.txt`, `prompts/summary_vi_v2.txt`: hai phiên bản prompt.
+- `eval/summary_cases.json`: 10 cuộc họp giả lập và tiêu chí đánh giá.
+- `docs/summary-eval.md`: bảng so sánh prompt, temperature và failure cases.
+
+### Học thêm trong tuần:
+
+- Ôn IAM + Tags, AWS Systems Manager và Session Manager; thực hành CloudFormation cơ bản.
+- Ôn IAM Identity Center, Permissions Boundaries và điều kiện chuyển giao IAM Role.
+- Lab Security Hub, WAF, AWS Backup; VPC Peering, Transit Gateway; CodePipeline và Storage Gateway.
